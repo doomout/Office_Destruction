@@ -1,4 +1,4 @@
-# Office Rampage — 사무실 파괴
+﻿# Office Rampage — 사무실 파괴
 
 주말 출근을 강요받은 직장인이 사무실을 돌파하는 **Unity 3D 3인칭 액션 게임**입니다.
 
@@ -6,6 +6,19 @@
 - **무한 파괴 모드:** 바닥에서 무기와 방어 장비를 주우며 끝없이 등장하는 적을 상대하고 생존 기록을 겨룹니다.
 
 단계별 기획과 구현 현황은 [스토리 기획서](Docs/STORY_MODE_PLAN.md), 작업별 변경 사항은 [업데이트 기록](OfficeRampage_Update.md)에서 관리합니다.
+
+## 🎮 게임 플레이 (Beta)
+
+Office Breaker를 웹 브라우저에서 직접 플레이해 보세요!
+
+[![Play Game](https://img.shields.io/badge/PLAY_GAME-Unity_Play-000000?style=for-the-badge&logo=unity&logoColor=white)](https://play.unity.com/en/games/b7e88fd8-aa75-47a3-b9f0-159e0b94a66e/officebreakerweb)
+
+- 별도의 게임 설치 필요 없음
+- 스토리 모드 및 무한 모드 지원
+- 캐릭터 이름 및 성별 커스터마이징
+- PC 웹 브라우저 플레이 권장
+- 현재 베타 버전으로 지속적인 업데이트 중입니다.
+
 
 ## 플레이 영상
 
