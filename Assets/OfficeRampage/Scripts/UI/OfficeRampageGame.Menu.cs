@@ -6,6 +6,7 @@ namespace OfficeRampage
     {
         private enum MenuPage { Main, Settings, Units, Story, Endless, EndlessRanks, Quit, Intro, Game, Weapons }
         private MenuPage menuPage = MenuPage.Main;
+        private bool webQuitNotice;
         private int difficulty = 1;
         private Font menuFont;
         private GUIStyle menuTitle, menuHeading, menuText, menuSmall, menuButton;
@@ -120,7 +121,7 @@ namespace OfficeRampage
             if (MenuButton(new Rect(80, 295, 400, 65), "무한 파괴")) menuPage = MenuPage.Endless;
             if (MenuButton(new Rect(80, 375, 400, 65), "설정")) menuPage = MenuPage.Settings;
             if (MenuButton(new Rect(80, 455, 400, 65), "스토리")) menuPage = MenuPage.Story;
-            if (MenuButton(new Rect(80, 535, 400, 65), "끝내기")) menuPage = MenuPage.Quit;
+            if (MenuButton(new Rect(80, 535, 400, 65), "끝내기")) { webQuitNotice=false; menuPage = MenuPage.Quit; }
             Box(new Rect(535, 215, 665, 410), new Color(.055f, .1f, .15f));
             Box(new Rect(535, 215, 665, 5), Cyan);
             GUI.Label(new Rect(567, 240, 600, 45), "처음 오셨나요?", menuHeading);
@@ -164,6 +165,13 @@ namespace OfficeRampage
             if (MenuButton(new Rect(80, 590, 300, 55), "뒤로")) { SaveMenuSettings(); menuPage = MenuPage.Main; }
         }
 
+        private void CompleteWebQuit()
+        {
+            SaveMenuSettings();
+            webQuitNotice=true;
+            paused=true;Time.timeScale=0;LockCursor(false);
+        }
+
         private void DrawInformationPage()
         {
             string heading, body;
@@ -172,6 +180,11 @@ namespace OfficeRampage
                 heading = "스토리";
                 body = "금요일 밤의 야근이 끝나자 토요일 출근 지시가 왔다.\n주말 근무 신청은 하지 말고, 보고서는 처음부터 다시 쓰란다.\n\n출근은 확인됐는데 퇴근 권한은 없다고?\n퇴근을 막은 시스템과 그 뒤의 승인권자를 찾아 올라가자.\n\n2층의 서버 3개를 파괴하고 지정 방어 인원을 처치하세요.\n갇힌 동료를 구할지는 당신의 선택입니다.";
             }
+            else if(webQuitNotice)
+            {
+                heading = "설정을 저장했습니다";
+                body = "웹 버전은 브라우저 탭을 닫아 종료해 주세요.\n게임 화면에서 탭을 자동으로 닫지는 않습니다.\n\n계속 플레이하려면 ‘시작 메뉴로’를 누르세요.";
+            }
             else
             {
                 heading = "오늘은 여기까지?";
@@ -179,13 +192,17 @@ namespace OfficeRampage
             }
             GUI.Label(new Rect(80, 215, 1100, 55), heading, menuHeading);
             GUI.Label(new Rect(80, 290, 1100, 290), body, menuText);
-            if (menuPage == MenuPage.Quit && MenuButton(new Rect(410, 590, 300, 55), "끝내기", true))
+            if (menuPage == MenuPage.Quit && !webQuitNotice && MenuButton(new Rect(410, 590, 300, 55), "끝내기", true))
             {
+#if UNITY_WEBGL && !UNITY_EDITOR
+                CompleteWebQuit();
+#else
                 SaveMenuSettings();
 #if UNITY_EDITOR
                 UnityEditor.EditorApplication.isPlaying = false;
 #else
                 Application.Quit();
+#endif
 #endif
             }
             if (MenuButton(new Rect(80, 590, 300, 55), "시작 메뉴로")) menuPage = MenuPage.Main;
