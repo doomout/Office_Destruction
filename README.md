@@ -1,15 +1,15 @@
-﻿# Office Rampage — 사무실 파괴
+﻿# 게임 소개
 
 주말 출근을 강요받은 직장인이 사무실을 돌파하는 **Unity 3D 3인칭 액션 게임**입니다.
 
 - **스토리 모드:** 퇴근을 막은 단말기와 업무 서버를 부수고, 임원과 지원 인원을 넘어 대표에게 도전합니다.
 - **무한 파괴 모드:** 바닥에서 무기와 방어 장비를 주우며 끝없이 등장하는 적을 상대하고 생존 기록을 겨룹니다.
 
-단계별 기획과 구현 현황은 [스토리 기획서](Docs/STORY_MODE_PLAN.md), 작업별 변경 사항은 [업데이트 기록](OfficeRampage_Update.md)에서 관리합니다.
+단계별 기획과 구현 현황은 [스토리 기획서](Docs/STORY_MODE_PLAN.md), 작업별 변경 사항은 [업데이트 기록](Office_Destruction_Update.md)에서 관리합니다.
 
 ## 🎮 게임 플레이 (Beta)
 
-Office Breaker를 웹 브라우저에서 직접 플레이해 보세요!
+웹 브라우저에서 직접 플레이해 보세요!
 
 [![Play Game](https://img.shields.io/badge/PLAY_GAME-Unity_Play-000000?style=for-the-badge&logo=unity&logoColor=white)](https://play.unity.com/en/games/b7e88fd8-aa75-47a3-b9f0-159e0b94a66e/officebreakerweb)
 
@@ -36,7 +36,7 @@ Office Breaker를 웹 브라우저에서 직접 플레이해 보세요!
 | Unity 6.6 | 6000.6.10f1 |
 | 렌더링 | Universal Render Pipeline 17.5.0 |
 | 입력 | Input System 1.19.0, Active Input Handling = Both |
-| 시작 씬 | `Assets/OfficeRampage/Scenes/OfficeRampage.unity` |
+| 시작 씬 | `Assets/Office_Destruction_Update/Scenes/OfficeRampage.unity` |
 | UI | 1280×720 기준 비례 확대 IMGUI, 월드 TextMesh |
 
 ## 조작
@@ -266,13 +266,13 @@ BFG18 사용 후 건물 붕괴·폭발과 사막 전환, 우주에서 투하되�
 
 ### 층 디자인
 
-기본 사무실은 `Assets/OfficeRampage/Resources/OfficeFloors/Floor1~6.prefab`을 사용합니다. **Tools → Office Rampage → Floors**에서 해당 층을 열어 Prefab Mode로 편집하고 저장한 뒤 새 게임에서 확인합니다. 자세한 조작은 [층 편집 가이드](Docs/VISUAL_FLOOR_EDITING.md)를 참고하세요.
+기본 사무실은 `Assets/Office_Destruction/Resources/OfficeFloors/Floor1~6.prefab`을 사용합니다. **Tools → Office Rampage → Floors**에서 해당 층을 열어 Prefab Mode로 편집하고 저장한 뒤 새 게임에서 확인합니다. 자세한 조작은 [층 편집 가이드](Docs/VISUAL_FLOOR_EDITING.md)를 참고하세요.
 
 **추가 스토리 목표는 실행 중 생성됩니다.** 1층 단말기, 2층 서버·동료 구역, 3~5층 지원 인원은 실행 시 생성되며, 시작 위치는 각 층 프리팹의 Enemy Spawns에 따릅니다. 전투 동작은 아래 Story 스크립트에서 관리합니다. 따라서 기본 층 프리팹만 열었을 때 모든 신규 목표물이 보이는 것은 아닙니다.
 
 ### 그래픽과 음악
 
-아래 경로는 `Assets/OfficeRampage/` 기준입니다.
+아래 경로는 `Assets/Office_Destruction/` 기준입니다.
 
 | 경로 | 내용 |
 | --- | --- |
@@ -291,7 +291,7 @@ BFG18 사용 후 건물 붕괴·폭발과 사막 전환, 우주에서 투하되�
 
 ## 코드 유지보수 지도
 
-`Assets/OfficeRampage/Scripts/` 기준입니다. `OfficeRampageGame.*`는 여러 파일로 나눈 하나의 partial 클래스입니다.
+`Assets/Office_Destruction/Scripts/` 기준입니다. `OfficeRampageGame.*`는 여러 파일로 나눈 하나의 partial 클래스입니다.
 
 | 기능 | 폴더 또는 주요 파일 |
 | --- | --- |
@@ -313,7 +313,7 @@ BFG18 사용 후 건물 붕괴·폭발과 사막 전환, 우주에서 투하되�
 | 무한 장비 보급 / HUD·랭킹 | `Endless/Pickups/`, `Endless/UI/` |
 | 음악과 효과음 / 시각 효과 | `Audio/`, `Effects/` |
 
-편집기 도구는 `Assets/OfficeRampage/Editor/`, 시작 씬은 `Scenes/`, 연습·기본 샘플은 `Assets/Samples/`에 있습니다. 더 자세한 구조는 [유지보수 안내](Docs/MAINTENANCE.md)를 참고하세요.
+편집기 도구는 `Assets/Office_Destruction/Editor/`, 시작 씬은 `Scenes/`, 연습·기본 샘플은 `Assets/Samples/`에 있습니다. 더 자세한 구조는 [유지보수 안내](Docs/MAINTENANCE.md)를 참고하세요.
 
 ## Web과 한글 폰트
 
@@ -338,10 +338,10 @@ OS 설치 폰트를 가져오지 않고 `Assets/Fonts/NotoSansKR-VariableFont_wg
 | [에셋 교체 가이드](Docs/ASSET_GUIDE.md) | 모델·그래픽·음악 교체 |
 | [유지보수 안내](Docs/MAINTENANCE.md) | 폴더 구조와 개발 절차 |
 | [Web 폰트 보고서](Docs/WEB_FONT_FIX.md) | 폰트 수정과 플랫폼 검증 |
-| [전체 업데이트 기록](OfficeRampage_Update.md) | 날짜별 작업과 검증 이력 |
-| [음악·효과음 출처](Assets/OfficeRampage/AudioCredits/CREDITS.md) | 초기 음원 출처 |
-| [현재 음악 교체 기록](Assets/OfficeRampage/AudioCredits/COMBAT_MIX_2026-11-24.md) | CombatMix 출처·연결 |
-| [아이콘·추가 효과음 라이선스](Assets/OfficeRampage/Art/CombatRefresh-LICENSES.md) | 외부 에셋 이용 조건 |
-| [지구 지도 라이선스](Assets/OfficeRampage/Art/Earth-LICENSE.md) | 우주 연출 지도 출처 |
+| [전체 업데이트 기록](Office_Destruction_Update.md) | 날짜별 작업과 검증 이력 |
+| [음악·효과음 출처](Assets/Office_Destruction/AudioCredits/CREDITS.md) | 초기 음원 출처 |
+| [현재 음악 교체 기록](Assets/Office_Destruction/AudioCredits/COMBAT_MIX_2026-11-24.md) | CombatMix 출처·연결 |
+| [아이콘·추가 효과음 라이선스](Assets/Office_Destruction/Art/CombatRefresh-LICENSES.md) | 외부 에셋 이용 조건 |
+| [지구 지도 라이선스](Assets/Office_Destruction/Art/Earth-LICENSE.md) | 우주 연출 지도 출처 |
 
-현재 인간 캐릭터는 **Quaternius의 성인 비율 저폴리곤 정장 모델**입니다. 남성 정장 3색과 여성 바지 정장·치마 정장 3종을 사용하며 이름·성별 설정은 유지됩니다. 원본·라이선스·편집 안내는 `Assets/OfficeRampage/Art/AdultCharacters/README.md`에 있습니다. 기존 Kenney Mini Characters 원본은 `Assets/OfficeRampage/Art/KenneyMiniCharacters/`에 보관합니다. 새 에셋을 넣을 때는 출처와 배포 조건도 함께 기록하고, 배포 시 프로젝트에 보관된 각 라이선스 원문을 확인하세요.
+현재 인간 캐릭터는 **Quaternius의 성인 비율 저폴리곤 정장 모델**입니다. 남성 정장 3색과 여성 바지 정장·치마 정장 3종을 사용하며 이름·성별 설정은 유지됩니다. 원본·라이선스·편집 안내는 `Assets/Office_Destruction/Art/AdultCharacters/README.md`에 있습니다. 기존 Kenney Mini Characters 원본은 `Assets/Office_Destruction/Art/KenneyMiniCharacters/`에 보관합니다. 새 에셋을 넣을 때는 출처와 배포 조건도 함께 기록하고, 배포 시 프로젝트에 보관된 각 라이선스 원문을 확인하세요.
