@@ -2,8 +2,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace OfficeRampage
+namespace Office_Destruction
 {
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeAudio")]
     public sealed class OfficeAudio : MonoBehaviour
     {
         public float MusicVolume { get; set; } = .38f;
@@ -60,13 +61,13 @@ namespace OfficeRampage
             {
                 bool heavy=key=="Music/boss"||key=="Music/office2"||key=="Music/office4";
                 var track=Resources.Load<AudioClip>("OfficeAudio/CombatMix/"+(heavy?"heavy_battle":"once_more"));
-                if(track==null)Debug.LogError("Office Rampage music missing: "+key);
+                if(track==null)Debug.LogError("Office_Destruction music missing: "+key);
                 clips[key]=track;return track;
             }
             if(key=="Sfx/swing"||key=="Sfx/sonic"||key=="Sfx/paper")
             {
                 var foley=Resources.Load<AudioClip>("OfficeAudio/CombatMix/"+key.Substring(4));
-                if(foley==null)Debug.LogError("Office Rampage foley missing: "+key);
+                if(foley==null)Debug.LogError("Office_Destruction foley missing: "+key);
                 clips[key]=foley;return foley;
             }
             string replacement=null;
@@ -80,7 +81,7 @@ namespace OfficeRampage
                 case "Sfx/thunder": replacement="thunder"; break;
             }
             var clip = Resources.Load<AudioClip>(replacement==null ? "OfficeAudio/"+key : "OfficeAudio/CombatRefresh/"+replacement);
-            if (clip == null) Debug.LogError("Office Rampage audio missing: " + key);
+            if (clip == null) Debug.LogError("Office_Destruction audio missing: " + key);
             clips[key] = clip;
             return clip;
         }

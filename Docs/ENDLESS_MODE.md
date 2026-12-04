@@ -47,7 +47,7 @@
 - 위성 연출 동안 전투와 생성이 정지합니다. 전장을 비운 다음 3초 동안 적/가구/보급이 없는 상태를 유지합니다. 이후 적 24명과 초기 장비, 가구를 보충합니다(플레이어와 겹치는 가구는 나중에 재생성). 체력·갑옷·점수·생존 시간은 이어집니다.
 - 자동차는 동시에 최대8대, 각3초 수명이며 지원10초가 끝나면 남은 차량도 제거합니다. 악마는 한 마리만 유지하고 재사용 시 갱신합니다.
 - 사망한 적과 경고 표시는 제거합니다. 기존 일반 효과 160개/파편 70개 제한도 사용합니다. 이 수치는 객체 개수 제한이며 특정 PC의 프레임률 보장을 뜻하지 않습니다.
-- 개인 최고 생존 시간과 최고 점수는 PlayerPrefs의 `OfficeRampage.Endless.BestTime`, `OfficeRampage.Endless.BestScore`에 저장됩니다. 생존 최고 기록은 HUD에 표시됩니다. 온라인 순위표는 없습니다.
+- 개인 최고 생존 시간과 최고 점수는 PlayerPrefs의 `Office_Destruction.Endless.BestTime`, `Office_Destruction.Endless.BestScore`에 저장됩니다. 생존 최고 기록은 HUD에 표시됩니다. 온라인 순위표는 없습니다.
 
 ## 드론·전투기·블랙홀
 
@@ -64,7 +64,7 @@
 - 전투기/블랙홀 진행 중에는 적·가구·보급의 새 생성을 잠시 멈춥니다. 종료 후 무기 보급은 약1초, 적·가구 확인은 약3초 뒤 재개합니다. 기존 물건의 자연 재생성 안전 조건은 유지합니다.
 - 새 궁극기가 진행 중일 때 BFG/위성/헐크버스터/다른 새 궁극기를 중복 발동할 수 없습니다. 이때 탄약은 소비하지 않습니다. 일반 공격과 장비 줍기는 가능합니다.
 - 지원 공격은 플레이어에게 피해를 주지 않고 콤보를 충전하지 않습니다. 일시정지 시 지원 시간도 멈추며, 사망/재시작/위성 정리 시 소환물을 정리합니다. 드론·전투기·블랙홀 아이콘과 남은 시간은 하단 HUD에 표시합니다.
-- 구현: `Scripts/Endless/Support/OfficeRampageGame.AirSupport.cs`, `OfficeRampageGame.BlackHole.cs`. 스토리 모드에는 추가하지 않습니다.
+- 구현: `Scripts/Endless/Support/Office_DestructionGame.AirSupport.cs`, `Office_DestructionGame.BlackHole.cs`. 스토리 모드에는 추가하지 않습니다.
 
 ## 지옥문 소환과 정리
 
@@ -79,21 +79,21 @@
 - 전환 자체는 플레이어 위치/체력/갑옷/무기/점수/킬 수/적/가구/보급을 보존합니다. BFG의 기존 피해나 위성의 기존 정리·3초 재생성은 별도로 그대로 실행합니다.
 - 플레이 가능한 영역은 동일한 64m 전장입니다. 원래 바닥과 경계 충돌체, 길찾기를 유지하고 시각적 벽만 숨깁니다. 낮은 돌이 경계를 표시하며 바다·외부 지형은 갈 수 없는 배경입니다. 장식에는 충돌을 추가하지 않습니다.
 - 배경은 하나만 활성화하며 바뀔 때 이전 장식을 제거합니다. 무한 모드를 다시 시작하면 기존 광장/5분 시계로 초기화합니다. 스토리 시작 시 원래 카메라·조명·안개로 돌아옵니다.
-- `OfficeRampageGame.EndlessEnvironment.cs`에서 색상, 모래언덕/야자수 배치, 300초 간격 및 교체 규칙을 수정합니다. 도시 기본 배치는 기존 `BuildEndlessArena`에 있습니다. 새 패키지나 외부 에셋은 없습니다.
+- `Office_DestructionGame.EndlessEnvironment.cs`에서 색상, 모래언덕/야자수 배치, 300초 간격 및 교체 규칙을 수정합니다. 도시 기본 배치는 기존 `BuildEndlessArena`에 있습니다. 새 패키지나 외부 에셋은 없습니다.
 
 ## 피해 2배 획득 확인
 
 - 획득 순간 발밑에서 흰 고리가 퍼지고 효과음이 납니다. 효과가 유지되는 동안 보라색 바닥 고리와 회전하는 빛이 플레이어를 따라다닙니다.
 - 무기창 위에 전용 **×2 / 남은 초 / 게이지**가 표시됩니다. 마지막 3초에는 주황·보라색으로 색이 바뀌고, 만료되면 표시와 캐릭터 효과가 함께 사라집니다. 화면 중앙의 긴 메시지는 추가하지 않습니다.
 - 재획득은 20초로 갱신하며 고리를 다시 보여줍니다. 4배로 중첩되거나 효과가 여러 개 쌓이지 않습니다. 무기를 바꿔도 유지되며 헐크버스터 탑승 시 캐릭터 효과도 커집니다.
-- 기존 피해 2배·20초 규칙과 일시정지 동작은 유지합니다. 사망/재시작 시 효과를 정리합니다. 구현은 `Scripts/Endless/Pickups/OfficeRampageGame.DoubleDamageFeedback.cs`입니다.
+- 기존 피해 2배·20초 규칙과 일시정지 동작은 유지합니다. 사망/재시작 시 효과를 정리합니다. 구현은 `Scripts/Endless/Pickups/Office_DestructionGame.DoubleDamageFeedback.cs`입니다.
 
 ## 작은 아이콘 HUD
 
 - 긴 스킬/버프 알림은 하단 아이콘과 숫자(남은 초)로 바뀌었습니다. 준비 상태는 청록색 `F`, 사용 중은 주황색이며 작은 막대도 줄어듭니다.
 - 소용돌이/번개/눈꽃: 휠윈드/토르/얼음탄. 악마 얼굴/자동차/로봇 얼굴: 지옥문 지원/교통사고/헐크버스터 남은 시간. 피해 2배는 무기창 위 전용 ×2 패널에 표시합니다.
 - 우측 작은 `E` 아이콘은 근처 보급 줍기입니다. 획득/회복/탄약 알림도 우측에만 표시합니다. 전방 적 정보는 우측 상단 해골 아이콘과 체력 숫자로 줄였습니다.
-- 배치/색상/도형은 `Scripts/UI/OfficeRampageGame.CompactHUD.cs`, 무한 모드의 나머지 HUD는 `OfficeRampageGame.EndlessHUD.cs`에서 조정합니다.
+- 배치/색상/도형은 `Scripts/UI/Office_DestructionGame.CompactHUD.cs`, 무한 모드의 나머지 HUD는 `Office_DestructionGame.EndlessHUD.cs`에서 조정합니다.
 - 배경은 생존 5분 간격 또는 강한 무기 사용으로 사막/무인도로 전환합니다. 아래 배경 전환 규칙을 참고하세요.
 
 ## 로컬 Top 10 랭킹
@@ -103,27 +103,27 @@
 - 종합점수 = **게임 점수 + 생존 초 × 10 + 처치 수 × 100**. 높은 순으로 10개만 보관합니다. 동점이면 생존 시간, 처치 수, 게임 점수가 높은 기록, 이후 먼저 등록한 기록 순입니다.
 - 각 판별 기록입니다. 같은 이름으로 여러 판 등록할 수 있으며 여러 판을 합산하지 않습니다. 10위 미만 기록은 보관하지 않습니다.
 - **무한 파괴 → Top 10 랭킹**에서 순위, 이름, 시간, 처치 수, 게임 점수, 종합점수를 확인합니다.
-- PlayerPrefs 키: `OfficeRampage.Endless.Leaderboard.v1`(JSON), `OfficeRampage.Endless.LastPlayerName`(최근 이름). 기존 개인 최고 기록 키는 유지합니다. 이 PC의 로컬 기록이며 온라인 순위표는 아닙니다. 잘못된 JSON은 빈 목록으로 복구합니다.
+- PlayerPrefs 키: `Office_Destruction.Endless.Leaderboard.v1`(JSON), `Office_Destruction.Endless.LastPlayerName`(최근 이름). 기존 개인 최고 기록 키는 유지합니다. 이 PC의 로컬 기록이며 온라인 순위표는 아닙니다. 잘못된 JSON은 빈 목록으로 복구합니다.
 
 ## 유지보수 위치
 
-모드 전용 코드는 `Assets/OfficeRampage/Scripts/Endless/`에 모았습니다.
+모드 전용 코드는 `Assets/Office_Destruction/Scripts/Endless/`에 모았습니다.
 
-- `OfficeRampageGame.Endless.cs`: 전장 배치, 생성 간격/상한, 난이도, 기록.
-- `OfficeRampageGame.EndlessEnvironment.cs`: 5분 배경 교체, 사막/무인도 장식, 조명/안개, 경계 표시/파도.
-- `OfficeRampageGame.EndlessLoot.cs`: 줍기, 탄약/갑옷, 장비 외형.
-- `OfficeRampageGame.EndlessSupply.cs`: 3초 무기/8초 지원 보급, 무기 목록 섞기, 주변 위치 탐색, 보급 상한 보호.
-- `OfficeRampageGame.EndlessGunEffects.cs`: 연쇄 번개/프린터 광선, 발광 재질, 반동·개폐·용지 배출.
-- `OfficeRampageGame.EndlessDemon.cs`: 붉은 지옥문, 악마 등장/추적/공격/정리.
-- `OfficeRampageGame.EndlessWeapons.cs`: 새 무기 피해/효과/사거리.
-- `OfficeRampageGame.EndlessExtras.cs`: 처치 콤보·기본 무기 복귀·2배 피해·초기 보급.
-- `OfficeRampageGame.EndlessSaber.cs`: 기본 광선검 외형/공유 광선 재질.
-- `OfficeRampageGame.EndlessMech.cs`: 탑승/공격/만료/충돌체 복구.
-- `OfficeRampageGame.EndlessMechModel.cs`: 탑승 로봇 외형.
-- `OfficeRampageGame.EndlessTraffic.cs`: 자동차 생성/이동/피해/수명.
-- `OfficeRampageGame.EndlessOrbital.cs`: 위성 연출·전장 정리·3초 재생성.
-- `OfficeRampageGame.EndlessHUD.cs`: HUD, 시작 안내.
-- `OfficeRampageGame.EndlessRanking.cs`: 종료 후 이름 입력, 결과 화면, Top 10 메뉴.
+- `Office_DestructionGame.Endless.cs`: 전장 배치, 생성 간격/상한, 난이도, 기록.
+- `Office_DestructionGame.EndlessEnvironment.cs`: 5분 배경 교체, 사막/무인도 장식, 조명/안개, 경계 표시/파도.
+- `Office_DestructionGame.EndlessLoot.cs`: 줍기, 탄약/갑옷, 장비 외형.
+- `Office_DestructionGame.EndlessSupply.cs`: 3초 무기/8초 지원 보급, 무기 목록 섞기, 주변 위치 탐색, 보급 상한 보호.
+- `Office_DestructionGame.EndlessGunEffects.cs`: 연쇄 번개/프린터 광선, 발광 재질, 반동·개폐·용지 배출.
+- `Office_DestructionGame.EndlessDemon.cs`: 붉은 지옥문, 악마 등장/추적/공격/정리.
+- `Office_DestructionGame.EndlessWeapons.cs`: 새 무기 피해/효과/사거리.
+- `Office_DestructionGame.EndlessExtras.cs`: 처치 콤보·기본 무기 복귀·2배 피해·초기 보급.
+- `Office_DestructionGame.EndlessSaber.cs`: 기본 광선검 외형/공유 광선 재질.
+- `Office_DestructionGame.EndlessMech.cs`: 탑승/공격/만료/충돌체 복구.
+- `Office_DestructionGame.EndlessMechModel.cs`: 탑승 로봇 외형.
+- `Office_DestructionGame.EndlessTraffic.cs`: 자동차 생성/이동/피해/수명.
+- `Office_DestructionGame.EndlessOrbital.cs`: 위성 연출·전장 정리·3초 재생성.
+- `Office_DestructionGame.EndlessHUD.cs`: HUD, 시작 안내.
+- `Office_DestructionGame.EndlessRanking.cs`: 종료 후 이름 입력, 결과 화면, Top 10 메뉴.
 - `OfficeEndlessLeaderboard.cs`: 점수 계산, 정렬, 이름 정리, 로컬 저장.
 - `OfficeDefender.Endless.cs`: 무한 모드 추적 이동.
 - `OfficeEndlessPickup.cs`: 바닥 장비 데이터.
@@ -133,7 +133,7 @@
 
 ## 가로 베기 모션
 
-광선검과 야구빠따의 일반 공격은 일정한 높이에서 좌우로 휘두른 뒤 정면 준비 자세로 돌아갑니다. 플레이어 헐크버스터의 검도 수평으로 베며 가로 호 궤적을 표시합니다. 방망이는 스토리와 무한 모드 모두 적용합니다. 피해량·사거리·공격 간격·콤보 판정은 유지합니다. 망치의 낙뢰 준비 자세와 더미 투척은 기존 동작을 사용합니다. 공통 회전은 `Scripts/Player/OfficeRampageGame.HorizontalSwing.cs`에서 조정합니다.
+광선검과 야구빠따의 일반 공격은 일정한 높이에서 좌우로 휘두른 뒤 정면 준비 자세로 돌아갑니다. 플레이어 헐크버스터의 검도 수평으로 베며 가로 호 궤적을 표시합니다. 방망이는 스토리와 무한 모드 모두 적용합니다. 피해량·사거리·공격 간격·콤보 판정은 유지합니다. 망치의 낙뢰 준비 자세와 더미 투척은 기존 동작을 사용합니다. 공통 회전은 `Scripts/Player/Office_DestructionGame.HorizontalSwing.cs`에서 조정합니다.
 
 
 ### 헐크버스터 쌍검과 대쉬
@@ -160,7 +160,7 @@
 
 화산 아이콘과 남은 시간만 표시하며 긴 중앙 자막은 추가하지 않습니다. 지면 균열과 화산은 연출용이며 플레이어의 바닥·경계 충돌은 유지합니다. 연출·Mesh는 종료, 사망, 재시작, 메뉴 복귀 시 정리됩니다. 
 
-구현 파일: `Scripts/Endless/Support/OfficeRampageGame.Earthquake.cs`. 30초 보급은 `Pickups/OfficeRampageGame.EndlessSupply.cs`, 무기 선택/사용은 기존 Endless 무기 시스템에 연결합니다.
+구현 파일: `Scripts/Endless/Support/Office_DestructionGame.Earthquake.cs`. 30초 보급은 `Pickups/Office_DestructionGame.EndlessSupply.cs`, 무기 선택/사용은 기존 Endless 무기 시스템에 연결합니다.
 
 
 ### 운석 소환기
@@ -171,4 +171,4 @@
 
 종료 시 모든 적(경비견 포함)·가구·기존 바닥 보급을 정리하고, 처치 수·점수를 반영한 뒤 사막/무인도로 배경을 전환합니다. 스킬 콤보는 충전하지 않습니다. 적·가구는 약 3초 후, 일반 무기는 약 1초 후부터 다시 보급됩니다. 체력·갑옷·기록은 유지됩니다. 메뉴 복귀·새 게임 중단 시 숨긴 전장, 카메라, 안개와 조작 잠금을 복원하고 운석/지구 오브젝트를 정리합니다.
 
-구현: `Scripts/Endless/Support/OfficeRampageGame.Meteor.cs`. 보급은 `Pickups/OfficeRampageGame.EndlessSupply.cs`, 우주 배경은 기존 `Story/OfficeRampageGame.Finale.cs`의 `BuildOrbitScene`을 호출합니다. 스토리 모드의 위성 공격 동작은 변경하지 않았습니다.
+구현: `Scripts/Endless/Support/Office_DestructionGame.Meteor.cs`. 보급은 `Pickups/Office_DestructionGame.EndlessSupply.cs`, 우주 배경은 기존 `Story/Office_DestructionGame.Finale.cs`의 `BuildOrbitScene`을 호출합니다. 스토리 모드의 위성 공격 동작은 변경하지 않았습니다.

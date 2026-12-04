@@ -1,17 +1,18 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
-namespace OfficeRampage
+namespace Office_Destruction
 {
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeBuildingCollapse")]
     public sealed class OfficeBuildingCollapse : MonoBehaviour
     {
         private struct Piece { public Transform part; public Vector3 origin,velocity,spin; public float delay; }
         private readonly List<Piece> pieces=new List<Piece>();
-        private OfficeRampageGame game;
+        private Office_DestructionGame game;
         private Material material;
         private Vector3 blast;
         private float age;
         public int PieceCount { get { return pieces.Count; } }
-        public void Initialize(OfficeRampageGame owner,Transform shell,float width,float start,float end,Vector3 center)
+        public void Initialize(Office_DestructionGame owner,Transform shell,float width,float start,float end,Vector3 center)
         {
             game=owner;blast=center;
             material=new Material(Shader.Find("Universal Render Pipeline/Lit"));material.color=new Color(.64f,.68f,.7f);

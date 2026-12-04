@@ -1,7 +1,8 @@
 ﻿using UnityEngine;
-namespace OfficeRampage
+namespace Office_Destruction
 {
     // Wide cinematic cameras look down through the roof; normal interior cameras see the ceiling and windows.
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeRoofCutaway")]
     public sealed class OfficeRoofCutaway : MonoBehaviour
     {
         public float height;

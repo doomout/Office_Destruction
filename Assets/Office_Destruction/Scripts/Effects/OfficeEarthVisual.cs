@@ -1,6 +1,7 @@
 using UnityEngine;
-namespace OfficeRampage
+namespace Office_Destruction
 {
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeEarthVisual")]
     public sealed class OfficeEarthVisual : MonoBehaviour
     {
         private Material surface,atmosphere;

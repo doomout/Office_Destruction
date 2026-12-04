@@ -1,7 +1,8 @@
 using UnityEngine;
-namespace OfficeRampage
+namespace Office_Destruction
 {
     // Actual concave terrain and matching collider, rather than a dark disc on top of a flat floor.
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeCraterFloor")]
     public sealed class OfficeCraterFloor : MonoBehaviour
     {
         private Mesh mesh;

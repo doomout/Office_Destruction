@@ -1,11 +1,12 @@
 using UnityEngine;
-namespace OfficeRampage
+namespace Office_Destruction
 {
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeBossRobot")]
     public sealed class OfficeBossRobot : MonoBehaviour
     {
-        private OfficeRampageGame game;private OfficeDefender unit;private Vector3 previous;private float phase;
+        private Office_DestructionGame game;private OfficeDefender unit;private Vector3 previous;private float phase;
         private Transform sword;private Material bladeMaterial;
-        public void Initialize(OfficeRampageGame owner,OfficeDefender boss)
+        public void Initialize(Office_DestructionGame owner,OfficeDefender boss)
         {
             game=owner;unit=boss;previous=transform.position;transform.localRotation=Quaternion.identity;
             sword=new GameObject("Giant energy sword").transform;sword.SetParent(transform.Find("Robot right arm"),false);

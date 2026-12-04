@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace OfficeRampage
+namespace Office_Destruction
 {
     // Engine-independent layout data: identical geometry is used by the game and validation.
     public sealed class OfficeLayout

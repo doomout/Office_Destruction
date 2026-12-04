@@ -1,10 +1,11 @@
 ﻿using UnityEngine;
-namespace OfficeRampage
+namespace Office_Destruction
 {
     // Repeated hits refresh duration, but never stack DPS or postpone the next tick.
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeBurn")]
     public sealed class OfficeBurn : MonoBehaviour
     {
-        public OfficeRampageGame game;
+        public Office_DestructionGame game;
         private float remaining, tick = 1;
         private Transform flame;
         private Material material, hotMaterial, smokeMaterial;

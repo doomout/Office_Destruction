@@ -1,11 +1,11 @@
 ﻿$ErrorActionPreference = 'Stop'
 $source = "using System;`nusing System.Collections.Generic;`n"
 foreach ($file in @('Scripts/World/OfficeLayout.cs', 'Scripts/Enemies/OfficeDefenseRules.cs', 'Scripts/World/OfficeNavigation.cs')) {
-    $text = Get-Content (Join-Path $PSScriptRoot "../Assets/OfficeRampage/$file") -Raw -Encoding UTF8
+    $text = Get-Content (Join-Path $PSScriptRoot "../Assets/Office_Destruction/$file") -Raw -Encoding UTF8
     $source += [Environment]::NewLine + ($text -replace '(?m)^using [^;]+;\s*', '')
 }
 $test = @'
-namespace OfficeRampage
+namespace Office_Destruction
 {
     public static class DefenseChecks
     {
@@ -78,4 +78,4 @@ namespace OfficeRampage
 }
 '@
 Add-Type -TypeDefinition ($source + [Environment]::NewLine + $test)
-[OfficeRampage.DefenseChecks]::Run()
+[Office_Destruction.DefenseChecks]::Run()

@@ -1,9 +1,10 @@
 ﻿using UnityEngine;
-namespace OfficeRampage
+namespace Office_Destruction
 {
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeProjectile")]
     public sealed class OfficeProjectile : MonoBehaviour
     {
-        public OfficeRampageGame game;
+        public Office_DestructionGame game;
         public Transform owner;
         public Vector3 direction;
         public float speed, range, damage, radius = .12f;

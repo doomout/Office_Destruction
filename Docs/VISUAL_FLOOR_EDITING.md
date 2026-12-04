@@ -5,23 +5,23 @@
 ## 열기와 저장
 
 1. Unity에서 Play를 종료합니다.
-2. 상단 **Tools → Office Rampage → Floors → 1층 로비 편집**을 선택합니다. 2~6층도 같은 메뉴에 있습니다.
+2. 상단 **Tools → Office_Destruction → Floors → 1층 로비 편집**을 선택합니다. 2~6층도 같은 메뉴에 있습니다.
 3. Prefab Mode에서 해당 층 전체가 열립니다. 처음에는 천장·외벽을 편집 화면에서만 가립니다. `천장·외벽 표시 전환` 메뉴로 다시 표시할 수 있습니다. 이 숨김은 게임에 저장되지 않습니다.
 4. Hierarchy에서 물체를 선택하고 Scene 창 위에 마우스를 놓은 뒤 **F**로 해당 물체를 확대합니다.
 5. **W 이동 / E 회전 / R 크기**, **Ctrl+D 복제**, Delete 삭제를 사용합니다. Scene 창에서 오른쪽 마우스를 누른 채 WASD로 돌아볼 수 있습니다.
 6. **Ctrl+S**로 저장합니다. Prefab Mode의 왼쪽 위 뒤로가기 화살표로 나옵니다.
-7. 원래 `OfficeRampage.unity` 씬에서 Play → 새 게임으로 확인합니다. 실행 중인 층에는 편집 내용을 소급 적용하지 않으며 다시 생성될 때 읽습니다.
+7. 원래 `Office_Destruction.unity` 씬에서 Play → 새 게임으로 확인합니다. 실행 중인 층에는 편집 내용을 소급 적용하지 않으며 다시 생성될 때 읽습니다.
 
 Project 창에서 아래 파일을 더블클릭해도 됩니다.
 
 | 파일 | 내용 |
 | --- | --- |
-| `Assets/OfficeRampage/Resources/OfficeFloors/Floor1.prefab` | 로비 |
-| `Assets/OfficeRampage/Resources/OfficeFloors/Floor2.prefab` | 사무실 |
-| `Assets/OfficeRampage/Resources/OfficeFloors/Floor3.prefab` | 보고서 회의실 |
-| `Assets/OfficeRampage/Resources/OfficeFloors/Floor4.prefab` | 임원 집무실 |
-| `Assets/OfficeRampage/Resources/OfficeFloors/Floor5.prefab` | 이사회실 |
-| `Assets/OfficeRampage/Resources/OfficeFloors/Floor6.prefab` | 대표층 |
+| `Assets/Office_Destruction/Resources/OfficeFloors/Floor1.prefab` | 로비 |
+| `Assets/Office_Destruction/Resources/OfficeFloors/Floor2.prefab` | 사무실 |
+| `Assets/Office_Destruction/Resources/OfficeFloors/Floor3.prefab` | 보고서 회의실 |
+| `Assets/Office_Destruction/Resources/OfficeFloors/Floor4.prefab` | 임원 집무실 |
+| `Assets/Office_Destruction/Resources/OfficeFloors/Floor5.prefab` | 이사회실 |
+| `Assets/Office_Destruction/Resources/OfficeFloors/Floor6.prefab` | 대표층 |
 
 ## 어떤 것을 선택할까?
 
@@ -57,4 +57,4 @@ Project 창에서 아래 파일을 더블클릭해도 됩니다.
 - 마지막 위성 공격은 우주 화면에서 지구가 세로로 갈라지고 두 반구와 주황색 단면이 드러나는 연출입니다. 기존 마지막 2배 핵폭발을 대체하며 BFG 18의 건물 붕괴/버섯구름은 유지합니다. 이후 로봇 분리·대표 탈출·엔딩으로 이어집니다.
 - 대표층의 각 호위 전투가 끝나면 해당 가로 구역 벽과 문이 사라집니다. 경비견 전멸 뒤 보디가드는 첫 방으로도 이동하며, 대표전에서는 이전 구역까지 이동합니다. 벽 제거 후 길찾기를 새로 만듭니다.
 - 3층 Floor3.prefab의 파티션만 제거하고 책상·직원·배경은 유지합니다. 로비 직원은 100 HP이며 무기 수치는 유지합니다. 권총 4회, 방망이 3회, 망치 2회가 필요하며 로켓 직격은 여전히 강력합니다.
-- 관련 코드: Effects/OfficeEarthSplit.cs, Story/OfficeRampageGame.EarthFinale.cs, World/OfficeRampageGame.StageBarriers.cs. 프리팹을 편집할 때 대표층 구역 경계 벽은 문의 z 위치와 일치하도록 유지합니다.
+- 관련 코드: Effects/OfficeEarthSplit.cs, Story/Office_DestructionGame.EarthFinale.cs, World/Office_DestructionGame.StageBarriers.cs. 프리팹을 편집할 때 대표층 구역 경계 벽은 문의 z 위치와 일치하도록 유지합니다.

@@ -1,5 +1,5 @@
 ﻿using UnityEngine;
-namespace OfficeRampage
+namespace Office_Destruction
 {
     public sealed partial class OfficeDefender
     {

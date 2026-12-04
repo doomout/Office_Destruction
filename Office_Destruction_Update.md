@@ -521,3 +521,13 @@ OS 폰트 생성 3곳을 OfficeGameFont 공통 로더로 교체했습니다. Res
 - 확인 순서: Unity Refresh → Play → 시작 메뉴 ‘직급·적 도감’ → 항목 선택 및 이전/다음 → 시작 메뉴로. 기존 ‘무기 도감’도 확인.
 - 실제 검사: 현재 프로젝트의 Unity 참조를 사용한 C# 전체 런타임 코드 별도 컴파일 통과(Editor 및 Web 조건부 코드). 새 파일과 메뉴 연결, 설명과 공격 코드 일치 검토.
 - 미확인: Unity 실행이 라이선스 인증 오류(com.unity.editor.ui entitlement 없음)로 중단되어 Play 이동/점프/충돌, 실제 버튼 조작 및 화면 렌더링 검사를 실행하지 못함. Web/Windows 실제 빌드·브라우저도 미실시. 준비된 자동 Play 검사는 실행 성공으로 간주하지 않음.
+
+
+## 2026-12-04 — Office_Destruction 명칭 통일
+- OfficeRampage 계열 파일·클래스·네임스페이스를 Office_Destruction으로 변경. 예: Office_DestructionGame.cs, Office_DestructionGame.Menu.cs, Office_DestructionSceneMenu.cs, Office_Destruction.unity.
+- 전체 호출/타입 참조, 편집기 메뉴·경로, Build Settings 시작 씬, 프리팹/에셋의 직렬화된 타입 식별자, 도구 스크립트, 현재 README/가이드 경로를 함께 수정. 기존 잘못된 Assets/OfficeRampage 경로도 실제 Assets/Office_Destruction 경로로 수정.
+- 모든 기존 .meta 내용과 GUID, 씬/프리팹/에셋의 GUID 참조 유지. Unity 컴포넌트와 ScriptableObject에 MovedFrom으로 이전 타입 정보 명시. 기존 설정·직원명·랭킹을 유지하기 위해 PlayerPrefs 키의 이전 접두사는 의도적으로 보존. 과거 변경 기록도 그대로 보존.
+- Unity 메시지(Start/Update 등), 기능을 나타내는 함수명, 외부 에셋, Library 등 생성물은 변경하지 않음. 게임 규칙 변경 없음.
+- 실제 검사: Unity 참조 기반 별도 C# 컴파일(Editor/Windows/Web 런타임 및 Editor 도구) 통과. 기존 전투 규칙/방어/레이아웃 PowerShell 검사 3종 통과. 이름 충돌·기존 저장 키·GUID 및 직렬화 GUID 참조·시작 씬 경로 검사 통과.
+- 미확인: 격리 Unity 실행은 라이선스 인증 오류(com.unity.editor.ui 권한 없음)로 중단. Play 이동·점프·충돌 및 실제 Web/Windows 빌드는 검증하지 못함.
+- 확인 순서: Unity Hub에서 원래 프로젝트 열기 → 재임포트 완료 대기 → Tools > Office_Destruction > Open Game Scene → Play. 첫 메뉴/두 도감/설정·기존 랭킹 및 스토리·무한 모드 확인. 코드 편집기 프로젝트 파일은 Unity에서 재생성.

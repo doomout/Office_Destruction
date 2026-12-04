@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace OfficeRampage
+namespace Office_Destruction
 {
     // Conservative floor grid shared by NPC movement and executable tests. No baked NavMesh required.
     public sealed class OfficeNavigation

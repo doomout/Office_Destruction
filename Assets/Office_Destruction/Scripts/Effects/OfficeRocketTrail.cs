@@ -1,9 +1,10 @@
 ﻿using UnityEngine;
-namespace OfficeRampage
+namespace Office_Destruction
 {
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeRocketTrail")]
     public sealed class OfficeRocketTrail : MonoBehaviour
     {
-        public OfficeRampageGame game;
+        public Office_DestructionGame game;
         private Material material;
         private Transform flame;
         private TrailRenderer trail;

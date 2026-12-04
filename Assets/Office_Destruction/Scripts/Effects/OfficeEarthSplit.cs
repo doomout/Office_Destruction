@@ -1,7 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
-namespace OfficeRampage
+namespace Office_Destruction
 {
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeEarthSplit")]
     public sealed class OfficeEarthSplit:MonoBehaviour
     {
         public float Progress{get;private set;}

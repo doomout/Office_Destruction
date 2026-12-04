@@ -6,7 +6,7 @@
 
 1. Unity의 Play를 정지합니다.
 2. 새 음원 24개를 가져오고 스크립트 컴파일이 끝날 때까지 기다립니다.
-3. OfficeRampage 씬을 다시 Play합니다. Inspector에서 직접 음원을 연결할 필요는 없습니다.
+3. Office_Destruction 씬을 다시 Play합니다. Inspector에서 직접 음원을 연결할 필요는 없습니다.
 4. 소리가 안 나오면 Game 창의 Mute Audio가 켜져 있는지 확인합니다.
 5. 게임에서 M은 전체 음소거, Esc 메뉴의 MUSIC / SOUND EFFECTS는 각각 음량 조절입니다.
 
@@ -27,7 +27,7 @@
 ## 출처 및 검사
 
 모두 CC0로 표시된 무료 음원입니다. 저작자, 원본 링크, 파일별 해시, Kenney 라이선스를
-`Assets/OfficeRampage/AudioCredits`에 보관했습니다. 음원은 실행 중 다운로드하지 않고
+`Assets/Office_Destruction/AudioCredits`에 보관했습니다. 음원은 실행 중 다운로드하지 않고
 프로젝트 안에 포함되므로 오프라인에서도 사용할 수 있습니다. 음악은 Streaming 방식으로 임포트합니다.
 
 실행한 검사: Unity 참조 DLL로 C# 컴파일, 음원 24개 전체 디코딩, 무음·잘못된 파일 여부,

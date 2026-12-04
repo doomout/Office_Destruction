@@ -1,9 +1,10 @@
 ﻿using UnityEngine;
-namespace OfficeRampage
+namespace Office_Destruction
 {
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeSlidingDoor")]
     public sealed class OfficeSlidingDoor : MonoBehaviour
     {
-        public OfficeRampageGame game;
+        public Office_DestructionGame game;
         public Transform left, right;
         public Collider barrier;
         public Renderer[] indicators;

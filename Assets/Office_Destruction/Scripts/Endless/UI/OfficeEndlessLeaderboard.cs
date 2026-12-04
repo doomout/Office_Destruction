@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
-namespace OfficeRampage
+namespace Office_Destruction
 {
     [Serializable]
     public sealed class OfficeEndlessRecord

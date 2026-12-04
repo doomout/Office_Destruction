@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace OfficeRampage
+namespace Office_Destruction
 {
     public static class OfficeRules
     {

@@ -9,8 +9,8 @@
 일부 런타임 TextMesh도 기본 폰트에 의존했습니다. 특히 나중에 생성되는 파괴 알림은 층 생성 때 수행하는 일괄 적용에서 빠질 수 있었습니다. 모든 TextMesh 생성 위치에 동일한 폰트를 지정하고, 기존 프리팹의 TextMesh 일괄 적용도 유지했습니다.
 
 - 원본: `Assets/Fonts/NotoSansKR-VariableFont_wght.ttf` (파일·위치·GUID 유지)
-- 빌드 참조: `Assets/OfficeRampage/Resources/OfficeFonts/GameFont.asset`
-- 공통 로더: `Assets/OfficeRampage/Scripts/UI/OfficeGameFont.cs`
+- 빌드 참조: `Assets/Office_Destruction/Resources/OfficeFonts/GameFont.asset`
+- 공통 로더: `Assets/Office_Destruction/Scripts/UI/OfficeGameFont.cs`
 - `Resources.Load<OfficeGameFont>("OfficeFonts/GameFont")` → 원본 TTF 직접 참조. 폰트를 Resources로 이동하거나 복제하지 않습니다.
 - TextMesh의 `font`와 `MeshRenderer.sharedMaterial`을 함께 설정합니다.
 - 메뉴/버튼/HUD/유닛 설정/랭킹/이름 입력창은 `menuFont`를 지정하거나 그 스타일을 상속합니다. GUI.skin 전역 변경은 하지 않습니다.
@@ -61,19 +61,19 @@ fonttools varLib.instancer "Assets/Fonts/NotoSansKR-VariableFont_wght.ttf" wght=
 
 ## 수정 파일 목록
 
-- `Assets/OfficeRampage/Scripts/Core/OfficeRampageGame.cs`
-- `Assets/OfficeRampage/Scripts/Endless/Pickups/OfficeRampageGame.EndlessLoot.cs`
-- `Assets/OfficeRampage/Scripts/Enemies/OfficeRampageGame.Defenders.cs`
-- `Assets/OfficeRampage/Scripts/Story/OfficeRampageGame.Ending.cs`
-- `Assets/OfficeRampage/Scripts/Story/OfficeRampageGame.Intro.cs`
-- `Assets/OfficeRampage/Scripts/UI/OfficeGameFont.cs`
-- `Assets/OfficeRampage/Scripts/UI/OfficeRampageGame.Company.cs`
-- `Assets/OfficeRampage/Scripts/UI/OfficeRampageGame.Menu.cs`
-- `Assets/OfficeRampage/Scripts/World/OfficeRampageGame.Effects.cs`
-- `Assets/OfficeRampage/Scripts/World/OfficeRampageGame.Elevator.cs`
-- `Assets/OfficeRampage/Scripts/World/OfficeRampageGame.FloorIdentity.cs`
-- `Assets/OfficeRampage/Resources/OfficeFonts/GameFont.asset` 및 신규 자산의 `.meta`
+- `Assets/Office_Destruction/Scripts/Core/Office_DestructionGame.cs`
+- `Assets/Office_Destruction/Scripts/Endless/Pickups/Office_DestructionGame.EndlessLoot.cs`
+- `Assets/Office_Destruction/Scripts/Enemies/Office_DestructionGame.Defenders.cs`
+- `Assets/Office_Destruction/Scripts/Story/Office_DestructionGame.Ending.cs`
+- `Assets/Office_Destruction/Scripts/Story/Office_DestructionGame.Intro.cs`
+- `Assets/Office_Destruction/Scripts/UI/OfficeGameFont.cs`
+- `Assets/Office_Destruction/Scripts/UI/Office_DestructionGame.Company.cs`
+- `Assets/Office_Destruction/Scripts/UI/Office_DestructionGame.Menu.cs`
+- `Assets/Office_Destruction/Scripts/World/Office_DestructionGame.Effects.cs`
+- `Assets/Office_Destruction/Scripts/World/Office_DestructionGame.Elevator.cs`
+- `Assets/Office_Destruction/Scripts/World/Office_DestructionGame.FloorIdentity.cs`
+- `Assets/Office_Destruction/Resources/OfficeFonts/GameFont.asset` 및 신규 자산의 `.meta`
 - `Docs/WEB_FONT_FIX.md`
-- `OfficeRampage_Update.md`
+- `Office_Destruction_Update.md`
 
 원본 TTF와 기존 GUID, 씬·프리팹, 프로젝트 설정, README는 변경하지 않았습니다. 테스트 코드는 실제 프로젝트에 복사하지 않습니다.

@@ -1,8 +1,9 @@
 using System.Collections.Generic;
 using UnityEngine;
-namespace OfficeRampage
+namespace Office_Destruction
 {
     // Stylized geographic outlines tessellated onto a sphere, with owned mesh cleanup.
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeOrbitLand")]
     public sealed class OfficeOrbitLand : MonoBehaviour
     {
         private Mesh mesh;

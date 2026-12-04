@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/OfficeRampage/Scenes/OfficeRampage.unity
+    path: Assets/Office_Destruction/Scenes/Office_Destruction.unity
     guid: 51317f237d724262924a16ba78309d20
   - enabled: 1
     path: Assets/Samples/Scenes/SampleScene.unity

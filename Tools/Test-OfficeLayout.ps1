@@ -1,8 +1,8 @@
 ﻿$ErrorActionPreference = 'Stop'
-$source = Get-Content (Join-Path $PSScriptRoot '../Assets/OfficeRampage/Scripts/World/OfficeLayout.cs') -Raw -Encoding UTF8
-$source += [Environment]::NewLine + ((Get-Content (Join-Path $PSScriptRoot '../Assets/OfficeRampage/Scripts/World/OfficeRules.cs') -Raw -Encoding UTF8) -replace '^using System;\s*', '')
+$source = Get-Content (Join-Path $PSScriptRoot '../Assets/Office_Destruction/Scripts/World/OfficeLayout.cs') -Raw -Encoding UTF8
+$source += [Environment]::NewLine + ((Get-Content (Join-Path $PSScriptRoot '../Assets/Office_Destruction/Scripts/World/OfficeRules.cs') -Raw -Encoding UTF8) -replace '^using System;\s*', '')
 $test = @'
-namespace OfficeRampage
+namespace Office_Destruction
 {
     public static class LayoutChecks
     {
@@ -109,4 +109,4 @@ namespace OfficeRampage
 }
 '@
 Add-Type -TypeDefinition ($source + [Environment]::NewLine + $test)
-[OfficeRampage.LayoutChecks]::Run()
+[Office_Destruction.LayoutChecks]::Run()

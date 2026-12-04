@@ -1,7 +1,8 @@
 using UnityEngine;
-namespace OfficeRampage
+namespace Office_Destruction
 {
     // A Resources asset references the original TTF, so Unity includes its font data in players.
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeGameFont")]
     public sealed class OfficeGameFont : ScriptableObject
     {
         public Font font;

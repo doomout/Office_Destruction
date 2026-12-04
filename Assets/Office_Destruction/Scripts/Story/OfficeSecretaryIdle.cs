@@ -1,9 +1,10 @@
 using UnityEngine;
-namespace OfficeRampage
+namespace Office_Destruction
 {
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeSecretaryIdle")]
     public sealed class OfficeSecretaryIdle:MonoBehaviour
     {
-        public OfficeRampageGame game;
+        public Office_DestructionGame game;
         private Vector3 home;private float clock;
         private void Start(){home=transform.localPosition;}
         private void Update()

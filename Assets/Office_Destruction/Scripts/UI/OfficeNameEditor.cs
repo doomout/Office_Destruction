@@ -5,9 +5,10 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 using UnityEngine.UIElements;
 
-namespace OfficeRampage
+namespace Office_Destruction
 {
     // Use a real focused text control for native IME; Web uses the browser's native input.
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeNameEditor")]
     public sealed class OfficeNameEditor : MonoBehaviour
     {
         public bool Active { get; private set; }

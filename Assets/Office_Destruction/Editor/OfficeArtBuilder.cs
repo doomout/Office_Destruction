@@ -3,21 +3,21 @@ using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
-namespace OfficeRampage.Editor
+namespace Office_Destruction.Editor
 {
     // Explicit editor command; no automatic scene modification or random runtime generation.
     public static class OfficeArtBuilder
     {
-        const string Root="Assets/OfficeRampage/Art/KenneyMiniCharacters";
-        [MenuItem("Tools/Office Rampage/Rebuild Character Prefabs")]
+        const string Root="Assets/Office_Destruction/Art/KenneyMiniCharacters";
+        [MenuItem("Tools/Office_Destruction/Rebuild Character Prefabs")]
         public static void BuildCharacters()
         {
-            Directory.CreateDirectory(Root+"/Prefabs"); Directory.CreateDirectory("Assets/OfficeRampage/Resources/OfficeCharacters"); AssetDatabase.Refresh();
+            Directory.CreateDirectory(Root+"/Prefabs"); Directory.CreateDirectory("Assets/Office_Destruction/Resources/OfficeCharacters"); AssetDatabase.Refresh();
             var mat=AssetDatabase.LoadAssetAtPath<Material>(Root+"/CharacterURP.mat");
             if(mat==null) { mat=new Material(Shader.Find("Universal Render Pipeline/Lit")); AssetDatabase.CreateAsset(mat,Root+"/CharacterURP.mat"); }
             mat.mainTexture=AssetDatabase.LoadAssetAtPath<Texture2D>(Root+"/Textures/colormap.png"); mat.color=Color.white;
-            var catalog=AssetDatabase.LoadAssetAtPath<OfficeCharacterCatalog>("Assets/OfficeRampage/Resources/OfficeCharacters/Catalog.asset");
-            if(catalog==null) {catalog=ScriptableObject.CreateInstance<OfficeCharacterCatalog>();AssetDatabase.CreateAsset(catalog,"Assets/OfficeRampage/Resources/OfficeCharacters/Catalog.asset");}
+            var catalog=AssetDatabase.LoadAssetAtPath<OfficeCharacterCatalog>("Assets/Office_Destruction/Resources/OfficeCharacters/Catalog.asset");
+            if(catalog==null) {catalog=ScriptableObject.CreateInstance<OfficeCharacterCatalog>();AssetDatabase.CreateAsset(catalog,"Assets/Office_Destruction/Resources/OfficeCharacters/Catalog.asset");}
             var male=new System.Collections.Generic.List<GameObject>(); var female=new System.Collections.Generic.List<GameObject>();
             foreach(var file in Directory.GetFiles(Root,"*.fbx").OrderBy(x=>x))
             {
@@ -48,7 +48,7 @@ namespace OfficeRampage.Editor
         // Run once to author the initial JSON assets. Existing authored maps are never overwritten.
         private static void BakeInitialFloors()
         {
-            const string dest="Assets/OfficeRampage/Resources/OfficeLayouts";Directory.CreateDirectory(dest);
+            const string dest="Assets/Office_Destruction/Resources/OfficeLayouts";Directory.CreateDirectory(dest);
             string[] names={"영업팀 사무실","기획팀 사무실","관리팀 사무실","임원 사무실","대표 사무실"};
             for(int floor=1;floor<=5;floor++)
             {

@@ -8,7 +8,7 @@
 
 | 위치 | 용도 |
 | --- | --- |
-| `Assets/OfficeRampage/` | 실제 게임 코드·씬·그래픽·런타임 자산 |
+| `Assets/Office_Destruction/` | 실제 게임 코드·씬·그래픽·런타임 자산 |
 | `Assets/Fonts/` | 원본 한글 폰트. Resources의 GameFont.asset에서 참조 |
 | `Assets/Settings/` | 렌더 파이프라인 설정. 이름만 보고 삭제하지 마세요 |
 | `Assets/Samples/` | 초기 CodexStarter 연습 코드, 기본 SampleScene, Unity TutorialInfo |
@@ -18,22 +18,22 @@
 | `Packages/`, `ProjectSettings/` | 패키지·Unity 설정 |
 | `Library/`, `Temp/`, `Logs/` | Unity 생성 데이터. 유지보수용 소스 폴더가 아닙니다 |
 
-시작 씬은 `Assets/OfficeRampage/Scenes/OfficeRampage.unity`입니다. 빌드 목록의 SampleScene은 `Assets/Samples/Scenes/SampleScene.unity`로 경로만 변경했고 기존 포함 설정은 유지했습니다.
+시작 씬은 `Assets/Office_Destruction/Scenes/Office_Destruction.unity`입니다. 빌드 목록의 SampleScene은 `Assets/Samples/Scenes/SampleScene.unity`로 경로만 변경했고 기존 포함 설정은 유지했습니다.
 
 ## 기능별 코드 찾기
 
-아래 경로는 `Assets/OfficeRampage/Scripts/` 기준입니다.
+아래 경로는 `Assets/Office_Destruction/Scripts/` 기준입니다.
 
 | 수정할 기능 | 위치 / 시작 파일 |
 | --- | --- |
-| 초기화·루프·입력·카메라·기본 생성 | `Core/OfficeRampageGame.cs` |
+| 초기화·루프·입력·카메라·기본 생성 | `Core/Office_DestructionGame.cs` |
 | 외형·달리기·가로 휘두르기 | `Player/` |
-| 기본 무기 수치·콤보·상태 이상·투사체 | `Combat/OfficeCombatRules.cs`, `Combat/OfficeRampageGame.Combat.cs` |
+| 기본 무기 수치·콤보·상태 이상·투사체 | `Combat/OfficeCombatRules.cs`, `Combat/Office_DestructionGame.Combat.cs` |
 | 적 AI·보스·경비견·경비 | `Enemies/` |
 | 층·가구·문·엘리베이터·진행 조건 | `World/` |
 | 도입·대표 결말·우주 연출 | `Story/` |
-| 무한 모드 시작·루프 | `Endless/OfficeRampageGame.Endless.cs` |
-| 무한 모드 공통 초기화·적·환경 | `Endless/OfficeRampageGame.EndlessExtras.cs`, `OfficeDefender.Endless.cs`, `OfficeRampageGame.EndlessEnvironment.cs` |
+| 무한 모드 시작·루프 | `Endless/Office_DestructionGame.Endless.cs` |
+| 무한 모드 공통 초기화·적·환경 | `Endless/Office_DestructionGame.EndlessExtras.cs`, `OfficeDefender.Endless.cs`, `Office_DestructionGame.EndlessEnvironment.cs` |
 | 무한 모드 일반 무기·발사 효과 | `Endless/Weapons/` |
 | UFO·블랙홀·항공 지원·로봇·위성·악마·교통사고 | `Endless/Support/` |
 | 무한 보급 생성·획득·피해 2배 표시 | `Endless/Pickups/` |
@@ -42,11 +42,11 @@
 | 음악·효과음 | `Audio/OfficeAudio.cs` |
 | 폭발·불꽃·지구·건물 붕괴 | `Effects/` |
 
-`OfficeRampageGame.*`와 `OfficeDefender.*`는 여러 파일로 나눈 partial 클래스입니다. 폴더를 옮겨도 같은 클래스이며 서로 private 멤버를 공유합니다. 임의로 asmdef를 추가해 서로 다른 어셈블리로 나누지 마세요. `Core`의 기본 생성 함수 등 내부 설계까지 분리한 작업은 아닙니다.
+`Office_DestructionGame.*`와 `OfficeDefender.*`는 여러 파일로 나눈 partial 클래스입니다. 폴더를 옮겨도 같은 클래스이며 서로 private 멤버를 공유합니다. 임의로 asmdef를 추가해 서로 다른 어셈블리로 나누지 마세요. `Core`의 기본 생성 함수 등 내부 설계까지 분리한 작업은 아닙니다.
 
 ## 눈으로 수정하는 자산
 
-`Assets/OfficeRampage/` 기준:
+`Assets/Office_Destruction/` 기준:
 
 | 자산 | 위치 |
 | --- | --- |
@@ -66,9 +66,9 @@
 ## 새 기능을 넣을 때
 
 1. 게임 공통 기능은 해당 기능 폴더에, 무한 전용 기능은 `Endless`의 해당 하위 폴더에 추가합니다.
-2. 새 무한 무기는 `Endless.cs`의 이름/ID, `Weapons/OfficeRampageGame.EndlessWeapons.cs`의 공격 분기, `Pickups/OfficeRampageGame.EndlessLoot.cs`의 모델·탄약·획득, 보급 목록과 HUD를 함께 확인합니다. 파일만 추가한다고 자동 등록되지는 않습니다.
+2. 새 무한 무기는 `Endless.cs`의 이름/ID, `Weapons/Office_DestructionGame.EndlessWeapons.cs`의 공격 분기, `Pickups/Office_DestructionGame.EndlessLoot.cs`의 모델·탄약·획득, 보급 목록과 HUD를 함께 확인합니다. 파일만 추가한다고 자동 등록되지는 않습니다.
 3. 지속 소환 효과는 초기화·사망·일시정지·재시작 시 종료/복구 경로를 함께 만듭니다. 스킬 피해는 `SkillDamage`를 사용해 콤보를 다시 채우지 않도록 합니다.
-4. Editor 도구는 `Assets/OfficeRampage/Editor/`에 둡니다. 기존 층/캐릭터 재생성 도구는 수동 편집을 덮을 수 있으므로 실행 전 백업합니다.
+4. Editor 도구는 `Assets/Office_Destruction/Editor/`에 둡니다. 기존 층/캐릭터 재생성 도구는 수동 편집을 덮을 수 있으므로 실행 전 백업합니다.
 
 ## 파일 이동과 빈 폴더
 

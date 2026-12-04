@@ -10,9 +10,9 @@ import uuid
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-DEST = ROOT / 'Assets/OfficeRampage/Resources/OfficeAudio'
-LICENSE = ROOT / 'Assets/OfficeRampage/AudioCredits'
-CACHE = Path(tempfile.gettempdir()) / 'OfficeRampageAudio'
+DEST = ROOT / 'Assets/Office_Destruction/Resources/OfficeAudio'
+LICENSE = ROOT / 'Assets/Office_Destruction/AudioCredits'
+CACHE = Path(tempfile.gettempdir()) / 'Office_DestructionAudio'
 MUSIC = [
     ('office1', 'singularity_calm_0.mp3', 'Singularity (calm)', 'vitalezzz', 'singularity-0'),
     ('office2', 'SimpleBeat_0.mp3', 'Simple Action Beat', 'LushoGames', 'simple-action-beat'),

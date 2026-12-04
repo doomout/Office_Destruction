@@ -1,9 +1,10 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-namespace OfficeRampage
+namespace Office_Destruction
 {
     // Self-contained procedural VFX: no downloaded textures, models or audio.
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeBlastEffect")]
     public sealed class OfficeBlastEffect : MonoBehaviour
     {
         private sealed class Puff
@@ -15,7 +16,7 @@ namespace OfficeRampage
             public float delay, duration, grow, gravity, glow;
         }
         private readonly List<Puff> puffs = new List<Puff>();
-        private OfficeRampageGame game;
+        private Office_DestructionGame game;
         private Material material, ringMaterial;
         private MaterialPropertyBlock properties;
         private LineRenderer ring;
@@ -24,7 +25,7 @@ namespace OfficeRampage
         public bool Nuclear { get; private set; }
         public float Age { get { return age; } }
 
-        public void Initialize(OfficeRampageGame owner, bool nuclear)
+        public void Initialize(Office_DestructionGame owner, bool nuclear)
         {
             game = owner; Nuclear = nuclear; lifetime = nuclear ? 8 : 3.2f;
             properties = new MaterialPropertyBlock();

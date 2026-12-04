@@ -1,10 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
-namespace OfficeRampage
+namespace Office_Destruction
 {
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeDefender")]
     public sealed partial class OfficeDefender : MonoBehaviour
     {
-        public OfficeRampageGame game;
+        public Office_DestructionGame game;
         [System.NonSerialized] public OfficeNavigation navigation;
         public int room;
         public float roomStart, roomEnd, roomWidth;

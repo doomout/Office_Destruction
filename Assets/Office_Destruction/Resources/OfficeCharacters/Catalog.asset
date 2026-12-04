@@ -11,7 +11,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 084ca5f0769aadf47b2dbd7ecafdc128, type: 3}
   m_Name: Catalog
-  m_EditorClassIdentifier: Assembly-CSharp::OfficeRampage.OfficeCharacterCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::Office_Destruction.OfficeCharacterCatalog
   male:
   - {fileID: 6324804927968682794, guid: 667d0c7ad0579564abd521c7deb2c2f9, type: 3}
   - {fileID: 2960265329211965774, guid: d318c3ef7c820744c912047b83af7cd6, type: 3}

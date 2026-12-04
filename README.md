@@ -36,7 +36,7 @@
 | Unity 6.6 | 6000.6.10f1 |
 | 렌더링 | Universal Render Pipeline 17.5.0 |
 | 입력 | Input System 1.19.0, Active Input Handling = Both |
-| 시작 씬 | `Assets/Office_Destruction_Update/Scenes/OfficeRampage.unity` |
+| 시작 씬 | `Assets/Office_Destruction/Scenes/Office_Destruction.unity` |
 | UI | 1280×720 기준 비례 확대 IMGUI, 월드 TextMesh |
 
 ## 조작
@@ -266,7 +266,7 @@ BFG18 사용 후 건물 붕괴·폭발과 사막 전환, 우주에서 투하되�
 
 ### 층 디자인
 
-기본 사무실은 `Assets/Office_Destruction/Resources/OfficeFloors/Floor1~6.prefab`을 사용합니다. **Tools → Office Rampage → Floors**에서 해당 층을 열어 Prefab Mode로 편집하고 저장한 뒤 새 게임에서 확인합니다. 자세한 조작은 [층 편집 가이드](Docs/VISUAL_FLOOR_EDITING.md)를 참고하세요.
+기본 사무실은 `Assets/Office_Destruction/Resources/OfficeFloors/Floor1~6.prefab`을 사용합니다. **Tools → Office_Destruction → Floors**에서 해당 층을 열어 Prefab Mode로 편집하고 저장한 뒤 새 게임에서 확인합니다. 자세한 조작은 [층 편집 가이드](Docs/VISUAL_FLOOR_EDITING.md)를 참고하세요.
 
 **추가 스토리 목표는 실행 중 생성됩니다.** 1층 단말기, 2층 서버·동료 구역, 3~5층 지원 인원은 실행 시 생성되며, 시작 위치는 각 층 프리팹의 Enemy Spawns에 따릅니다. 전투 동작은 아래 Story 스크립트에서 관리합니다. 따라서 기본 층 프리팹만 열었을 때 모든 신규 목표물이 보이는 것은 아닙니다.
 
@@ -287,26 +287,26 @@ BFG18 사용 후 건물 붕괴·폭발과 사막 전환, 우주에서 투하되�
 
 현재 음악은 `OfficeAudio.cs`에서 **2·4층과 보스에 `CombatMix/heavy_battle`**, 나머지 음악 키에 **`CombatMix/once_more`**를 연결합니다. `Music/office1` 같은 기존 파일만 교체해서는 현재 재생곡이 바뀌지 않습니다. 공격 효과음 일부도 `CombatMix/swing`, `sonic`, `paper`를 사용합니다.
 
-리소스 경로와 파일 이름은 로딩 코드와 함께 확인하세요. 같은 Resources 경로에 이름이 같은 서로 다른 확장자의 파일을 중복 배치하지 마세요. `.meta`는 GUID와 임포트 설정을 보관하므로 에셋 이동·교체 시 함께 보존합니다. 일반 교체 절차는 [에셋 가이드](Docs/ASSET_GUIDE.md), 현재 음악 연결과 출처는 [음악 교체 기록](Assets/OfficeRampage/AudioCredits/COMBAT_MIX_2026-11-24.md)을 참고하세요.
+리소스 경로와 파일 이름은 로딩 코드와 함께 확인하세요. 같은 Resources 경로에 이름이 같은 서로 다른 확장자의 파일을 중복 배치하지 마세요. `.meta`는 GUID와 임포트 설정을 보관하므로 에셋 이동·교체 시 함께 보존합니다. 일반 교체 절차는 [에셋 가이드](Docs/ASSET_GUIDE.md), 현재 음악 연결과 출처는 [음악 교체 기록](Assets/Office_Destruction/AudioCredits/COMBAT_MIX_2026-11-24.md)을 참고하세요.
 
 ## 코드 유지보수 지도
 
-`Assets/Office_Destruction/Scripts/` 기준입니다. `OfficeRampageGame.*`는 여러 파일로 나눈 하나의 partial 클래스입니다.
+`Assets/Office_Destruction/Scripts/` 기준입니다. `Office_DestructionGame.*`는 여러 파일로 나눈 하나의 partial 클래스입니다.
 
 | 기능 | 폴더 또는 주요 파일 |
 | --- | --- |
-| 게임 루프·입력·카메라 | `Core/OfficeRampageGame.cs` |
+| 게임 루프·입력·카메라 | `Core/Office_DestructionGame.cs` |
 | 달리기·플레이어 외형 | `Player/` |
 | 무기 수치·콤보·투사체 | `Combat/OfficeCombatRules.cs`, `Combat/` |
 | 적 AI·임원 역할 | `Enemies/OfficeDefender.cs`, `OfficeDefender.Executive.cs` |
 | 층·문·엘리베이터·회복 | `World/` |
-| 공통 프롤로그·출근 결말 | `Story/OfficeRampageGame.Prologue.cs`, `OfficeRampageGame.Intro.cs` |
-| 로비 목표·보상·층별 조건 | `Story/OfficeRampageGame.Progression.cs` |
-| 2층 서버·구출·동료 지원 | `Story/OfficeRampageGame.StoryObjectives.cs` |
-| 3~5층 인원·층별 전투·보호막·다발·음파 | `Story/OfficeRampageGame.Executives.cs` |
+| 공통 프롤로그·출근 결말 | `Story/Office_DestructionGame.Prologue.cs`, `Office_DestructionGame.Intro.cs` |
+| 로비 목표·보상·층별 조건 | `Story/Office_DestructionGame.Progression.cs` |
+| 2층 서버·구출·동료 지원 | `Story/Office_DestructionGame.StoryObjectives.cs` |
+| 3~5층 인원·층별 전투·보호막·다발·음파 | `Story/Office_DestructionGame.Executives.cs` |
 | 대표전·우주 연출·엔딩 | `Story/` 및 `Enemies/` |
-| 스토리 HUD | `UI/OfficeRampageGame.StoryHUD.cs` |
-| 회사 이름·성별·기본 인원 | `UI/OfficeCompanySettings.cs`, `OfficeRampageGame.Company.cs` |
+| 스토리 HUD | `UI/Office_DestructionGame.StoryHUD.cs` |
+| 회사 이름·성별·기본 인원 | `UI/OfficeCompanySettings.cs`, `Office_DestructionGame.Company.cs` |
 | 메뉴·공통 폰트·스킬 아이콘 | `UI/` |
 | 무한 전장·환경·적 생성 | `Endless/` |
 | 무한 무기 / 지원 무기 | `Endless/Weapons/`, `Endless/Support/` |

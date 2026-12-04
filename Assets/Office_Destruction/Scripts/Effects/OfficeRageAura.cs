@@ -1,14 +1,15 @@
 using UnityEngine;
-namespace OfficeRampage
+namespace Office_Destruction
 {
     // Red energy ribbons and concentric halos, deliberately distinct from orange burning particles.
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeRageAura")]
     public sealed class OfficeRageAura : MonoBehaviour
     {
-        private OfficeRampageGame game;
+        private Office_DestructionGame game;
         private Material material;
         private LineRenderer[] ribbons;
         private float age;
-        public void Initialize(OfficeRampageGame owner)
+        public void Initialize(Office_DestructionGame owner)
         {
             game=owner;material=new Material(Shader.Find("Universal Render Pipeline/Unlit"));
             material.SetColor("_BaseColor",new Color(1,.015f,.08f,.65f));

@@ -10,11 +10,11 @@
 - **음악·효과음:** 실제 파일을 이름으로 로드하므로 파일 교체만으로 변경할 수 있습니다.
 - **인간 캐릭터:** Kenney 모델 프리팹과 `Resources/OfficeCharacters/Catalog.asset`을 사용합니다. 아래 새 캐릭터 절을 먼저 보세요.
 - **가구·무기·경비견·효과:** 기본 도형을 코드로 생성합니다. 범용 프리팹 교체 슬롯은 아직 없으며 생성 코드 연결이 필요합니다.
-- Play 중 Hierarchy의 `Generated Office Rampage`를 수정한 결과는 게임을 다시 시작하면 사라집니다.
+- Play 중 Hierarchy의 `Generated Office_Destruction`를 수정한 결과는 게임을 다시 시작하면 사라집니다.
 
 ## 음악 바꾸기: 코드 수정 없이
 
-위치: `Assets/OfficeRampage/Resources/OfficeAudio/Music/`
+위치: `Assets/Office_Destruction/Resources/OfficeAudio/Music/`
 
 | 이름(확장자 제외) | 재생 시점 | 현재 파일 |
 | --- | --- | --- |
@@ -52,7 +52,7 @@
 
 ## 효과음 바꾸기
 
-위치: `Assets/OfficeRampage/Resources/OfficeAudio/Sfx/`. 음악과 같은 방법으로 교체합니다. 현재 확장자는 `.ogg`입니다.
+위치: `Assets/Office_Destruction/Resources/OfficeAudio/Sfx/`. 음악과 같은 방법으로 교체합니다. 현재 확장자는 `.ogg`입니다.
 
 | 이름 | 사용처 |
 | --- | --- |
@@ -71,22 +71,22 @@
 
 ## 기존 도형 그래픽 바꾸기: 색·크기부터
 
-파일 경로는 `Assets/OfficeRampage/Scripts/`를 기준으로 합니다.
+파일 경로는 `Assets/Office_Destruction/Scripts/`를 기준으로 합니다.
 
 | 바꿀 것 | 파일과 함수 |
 | --- | --- |
-| 주인공/기본 사람의 몸·얼굴·정장 | `Core/OfficeRampageGame.cs` → `BuildPerson` |
-| 남녀 외형·이름표 색 | `UI/OfficeRampageGame.Company.cs` → `ApplyCompanyIdentity` |
-| 경비견·보스 외형/분노 장식 | `Enemies/OfficeRampageGame.Defenders.cs` → `BuildDog`, `CreateDefender` 주변 생성 코드 |
-| 무기 외형 | `Combat/OfficeRampageGame.Combat.cs` → `BuildExpandedWeapon` |
-| 미인계 더미 | `Combat/OfficeRampageGame.Decoy.cs` → `BuildDecoyModel` |
-| 책상·컴퓨터·정수기·복사기·캐비닛·화분 | `Core/OfficeRampageGame.cs` → `SpawnProp` |
-| 바닥·조명·환경 | `Core/OfficeRampageGame.cs` → `BuildRoom`, `ResetRun` |
-| 엘리베이터 내부 | `World/OfficeRampageGame.Elevator.cs` → `BuildElevatorCab` |
-| 미닫이문 모양 | `World/OfficeRampageGame.Effects.cs` → `CreateSlidingDoor` |
+| 주인공/기본 사람의 몸·얼굴·정장 | `Core/Office_DestructionGame.cs` → `BuildPerson` |
+| 남녀 외형·이름표 색 | `UI/Office_DestructionGame.Company.cs` → `ApplyCompanyIdentity` |
+| 경비견·보스 외형/분노 장식 | `Enemies/Office_DestructionGame.Defenders.cs` → `BuildDog`, `CreateDefender` 주변 생성 코드 |
+| 무기 외형 | `Combat/Office_DestructionGame.Combat.cs` → `BuildExpandedWeapon` |
+| 미인계 더미 | `Combat/Office_DestructionGame.Decoy.cs` → `BuildDecoyModel` |
+| 책상·컴퓨터·정수기·복사기·캐비닛·화분 | `Core/Office_DestructionGame.cs` → `SpawnProp` |
+| 바닥·조명·환경 | `Core/Office_DestructionGame.cs` → `BuildRoom`, `ResetRun` |
+| 엘리베이터 내부 | `World/Office_DestructionGame.Elevator.cs` → `BuildElevatorCab` |
+| 미닫이문 모양 | `World/Office_DestructionGame.Effects.cs` → `CreateSlidingDoor` |
 | 로켓/핵폭발 | `Effects/OfficeRocketTrail.cs`, `Effects/OfficeBlastEffect.cs` |
-| 불꽃·얼음 결정·번개 | `Combat/OfficeBurn.cs`, `Enemies/OfficeDefender.Frozen.cs`, `Combat/OfficeRampageGame.Elements.cs` |
-| 메뉴 글자·크기·색 | `UI/OfficeRampageGame.Menu.cs` → `EnsureMenuStyles`, 각 화면 함수 |
+| 불꽃·얼음 결정·번개 | `Combat/OfficeBurn.cs`, `Enemies/OfficeDefender.Frozen.cs`, `Combat/Office_DestructionGame.Elements.cs` |
+| 메뉴 글자·크기·색 | `UI/Office_DestructionGame.Menu.cs` → `EnsureMenuStyles`, 각 화면 함수 |
 
 예: 기존 도형 정장 색은 `BuildPerson`의 `Color suit`를 바꿉니다. 현재 새 인간 모델의 옷 색은 이 값으로 바뀌지 않으며, Kenney의 colormap/재질을 수정해야 합니다. `new Color(.12f, .22f, .29f)`의 RGB 값은 0~1 범위입니다. 함수 안의 `Shape`는 순서대로 부모, 이름, 위치, 크기, 색 등을 받습니다. 모델을 키우기 전에는 **충돌 크기와 다른 부품의 위치도** 확인하세요.
 
@@ -97,7 +97,7 @@
 이번 정리에서 다음 보관 폴더를 만들었습니다. **여기에 넣기만 하면 자동 적용되는 기능은 아닙니다.**
 
 ```text
-Assets/OfficeRampage/Art/
+Assets/Office_Destruction/Art/
   Models/      FBX 등 모델 원본
   Materials/   URP 머티리얼
   Textures/    텍스처
@@ -108,7 +108,7 @@ Assets/OfficeRampage/Art/
 
 1. 모델/텍스처를 해당 폴더에 임포트하고 재질을 연결해 프리팹을 만듭니다. 기준 방향은 앞쪽 +Z, 위쪽 +Y이며 바닥에 발이 닿도록 피벗·크기를 맞춥니다.
 2. 생성 함수가 **기존 판정 루트 아래에 시각 모델만 Instantiate**하도록 연결합니다. 주인공의 CharacterController, 적의 OfficeDefender/CharacterController, 물건의 OfficeProp 및 충돌체를 제거하지 마세요.
-3. 프리팹 연결은 현재 코드에 추가해야 합니다. 예를 들어 `OfficeRampageGame`에 `[SerializeField] private GameObject playerVisualPrefab;` 필드를 추가하고, 씬의 OfficeRampageGame 컴포넌트에 프리팹을 연결한 뒤 주인공 생성 부분에서 사용합니다. 필드만 선언하고 Inspector에 넣는 것으로는 생성 코드가 바뀌지 않습니다.
+3. 프리팹 연결은 현재 코드에 추가해야 합니다. 예를 들어 `Office_DestructionGame`에 `[SerializeField] private GameObject playerVisualPrefab;` 필드를 추가하고, 씬의 Office_DestructionGame 컴포넌트에 프리팹을 연결한 뒤 주인공 생성 부분에서 사용합니다. 필드만 선언하고 Inspector에 넣는 것으로는 생성 코드가 바뀌지 않습니다.
 4. 같은 `BuildPerson`이 주인공·적·비서·더미·출근 군중에서 재사용됩니다. 주인공만 바꾸려면 주인공 생성 지점에서 분기하세요.
 5. 현재 애니메이션은 이름으로 찾은 도형을 움직입니다. 새 모델을 쓰면 아래 계약을 유지하거나 애니메이션 코드를 Animator 기반으로 교체해야 합니다.
 
@@ -147,7 +147,7 @@ Assets/OfficeRampage/Art/
 1. Play 종료 후 `Catalog.asset`을 선택합니다.
 2. Male/Female 배열의 해당 칸에 **생성된 Prefabs 폴더의 프리팹**을 넣습니다. 빈 칸을 만들지 않습니다. FBX를 그대로 넣으면 높이/재질/애니메이션 연결이 빠질 수 있습니다.
 3. 새 게임에서 해당 성별/직급 외형을 확인합니다. 카탈로그는 실행 중 캐시되므로 Play를 다시 시작합니다.
-4. 원본 FBX 또는 텍스처를 바꾸고 재생성이 필요하면 **Tools → Office Rampage → Rebuild Character Prefabs**를 실행할 수 있습니다. 이 명령은 카탈로그 배열과 생성 프리팹을 다시 쓰므로 수동 수정한 프리팹/배열을 먼저 백업하세요.
+4. 원본 FBX 또는 텍스처를 바꾸고 재생성이 필요하면 **Tools → Office_Destruction → Rebuild Character Prefabs**를 실행할 수 있습니다. 이 명령은 카탈로그 배열과 생성 프리팹을 다시 쓰므로 수동 수정한 프리팹/배열을 먼저 백업하세요.
 
 ### 다른 무료 모델을 연결할 때
 
@@ -159,7 +159,7 @@ Assets/OfficeRampage/Art/
 
 ## 이전 JSON 배치 편집 — 복구용
 
-`Assets/OfficeRampage/Resources/OfficeLayouts/floor1.json`~`floor4.json`을 백업한 뒤 수정합니다. 실행 시 난수로 배치하지 않고 이 좌표를 그대로 읽습니다.
+`Assets/Office_Destruction/Resources/OfficeLayouts/floor1.json`~`floor4.json`을 백업한 뒤 수정합니다. 실행 시 난수로 배치하지 않고 이 좌표를 그대로 읽습니다.
 
 | 필드 | 의미 |
 | --- | --- |
@@ -178,9 +178,9 @@ Assets/OfficeRampage/Art/
 
 ## 무기 아이콘·천장·창문 배경 변경
 
-현재 무기 아이콘은 `Resources/OfficeIcons/`의 bat, hammer, pistol, machinegun, decoy, shotgun, rocket, bfg PNG입니다. 같은 경로/이름으로 이미지를 교체하면 됩니다. 기존 .meta를 유지하세요. `Scripts/UI/OfficeRampageGame.WeaponHUD.cs`에서 비율을 유지하여 표시하며 잔량은 별도 숫자입니다. 원본 무료 아이콘의 제작자 표기와 라이선스는 `Art/CombatRefresh-LICENSES.md` 및 첫 메뉴에 있습니다.
+현재 무기 아이콘은 `Resources/OfficeIcons/`의 bat, hammer, pistol, machinegun, decoy, shotgun, rocket, bfg PNG입니다. 같은 경로/이름으로 이미지를 교체하면 됩니다. 기존 .meta를 유지하세요. `Scripts/UI/Office_DestructionGame.WeaponHUD.cs`에서 비율을 유지하여 표시하며 잔량은 별도 숫자입니다. 원본 무료 아이콘의 제작자 표기와 라이선스는 `Art/CombatRefresh-LICENSES.md` 및 첫 메뉴에 있습니다.
 
-천장과 창틀, 창밖 도시 건물은 `Scripts/World/OfficeRampageGame.Architecture.cs`의 `BuildOfficeShell`에서 생성합니다. 천장은 높이 11.6m이며 위쪽 카메라에서는 OfficeRoofCutaway가 벽/천장 외형을 숨깁니다. 높이를 바꾸면 cutaway.height와 3인칭 카메라·점프 충돌도 함께 확인하세요. 창문은 외부가 보이는 창틀 구조이며 기존 보이지 않는 경계 충돌체는 그대로 남아 밖으로 나가지 못합니다.
+천장과 창틀, 창밖 도시 건물은 `Scripts/World/Office_DestructionGame.Architecture.cs`의 `BuildOfficeShell`에서 생성합니다. 천장은 높이 11.6m이며 위쪽 카메라에서는 OfficeRoofCutaway가 벽/천장 외형을 숨깁니다. 높이를 바꾸면 cutaway.height와 3인칭 카메라·점프 충돌도 함께 확인하세요. 창문은 외부가 보이는 창틀 구조이며 기존 보이지 않는 경계 충돌체는 그대로 남아 밖으로 나가지 못합니다.
 
 
 ## 새 전투 효과음
@@ -197,15 +197,15 @@ Assets/OfficeRampage/Art/
 
 
 ## 거대 로봇·빨간 버튼·위성·분화구
-`Scripts/Story/OfficeRampageGame.Finale.cs`가 로봇 강하/탑승, 빨간 버튼 획득, 3단계 카메라와 위성 레이저를 담당합니다. 로봇·위성·지구는 기본 도형으로 만든 별도 디자인이며 외부 캐릭터 모델은 아닙니다. 지구는 `Resources/OfficeSpace/earth_daymap.jpg`를 구면에 적용합니다. Solar System Scope 제작, CC BY 4.0이며 `Art/Earth-LICENSE.md`와 첫 메뉴 표기를 유지하세요. 빨간 버튼 아이콘은 RedButtonIcon에서 생성하므로 별도 PNG가 필요하지 않습니다.
+`Scripts/Story/Office_DestructionGame.Finale.cs`가 로봇 강하/탑승, 빨간 버튼 획득, 3단계 카메라와 위성 레이저를 담당합니다. 로봇·위성·지구는 기본 도형으로 만든 별도 디자인이며 외부 캐릭터 모델은 아닙니다. 지구는 `Resources/OfficeSpace/earth_daymap.jpg`를 구면에 적용합니다. Solar System Scope 제작, CC BY 4.0이며 `Art/Earth-LICENSE.md`와 첫 메뉴 표기를 유지하세요. 빨간 버튼 아이콘은 RedButtonIcon에서 생성하므로 별도 PNG가 필요하지 않습니다.
 
 `Scripts/Enemies/OfficeBossRobot.cs`에서 로봇 팔다리 움직임, `Scripts/World/OfficeCraterFloor.cs`에서 반구형 지형과 MeshCollider를 생성합니다. 분화구 반경은 Finale의 Build 호출에 있는 12입니다. 지형/충돌을 함께 변경해야 합니다.
 
 
 ## 우주 수송대 / 대표 탈출 / 2배 핵폭발
-- `Story/OfficeRampageGame.SpaceDelivery.cs`: 우주 수송대·로봇 투하·대기권 진입, 로봇 상하 분리와 대표 포물선 탈출. 인체는 분리하지 않습니다. 조종사의 원래 Character model을 그대로 옮깁니다.
+- `Story/Office_DestructionGame.SpaceDelivery.cs`: 우주 수송대·로봇 투하·대기권 진입, 로봇 상하 분리와 대표 포물선 탈출. 인체는 분리하지 않습니다. 조종사의 원래 Character model을 그대로 옮깁니다.
 - `Effects/OfficeEarthVisual.cs`: 실지도 재질과 파란 대기 테두리, 생성 재질 정리. 지구 이미지 교체 시 가로:세로 2:1의 정사각형이 아닌 위경도 지도를 사용하세요.
-- `Story/OfficeRampageGame.Finale.cs`: 위성 공격의 Nuclear blast를 크기2로 생성. 기존 BFG 핵폭발은 크기1 유지. 폭발을 6.4초 보여준 뒤 로봇 분리/탈출로 이어집니다.
+- `Story/Office_DestructionGame.Finale.cs`: 위성 공격의 Nuclear blast를 크기2로 생성. 기존 BFG 핵폭발은 크기1 유지. 폭발을 6.4초 보여준 뒤 로봇 분리/탈출로 이어집니다.
 - `Audio/OfficeAudio.cs`의 BuildOrbitalLaser: 외부 음원이 아닌 프로젝트 자체 합성 전자음. Sfx/orbitalLaser 키로 재생하고 기존 음소거/효과음 볼륨/일시정지를 따릅니다.
 
 
@@ -213,7 +213,7 @@ Assets/OfficeRampage/Art/
 
 - 정상 플레이는 floor1~4만 읽습니다. 기존 floor5.json은 호환용 보관 파일입니다.
 - 로비는 furniture를 비워 두며, 2층은 책상 묶음 사이 통로, 3층은 walls와 적 위치의 연결을 유지하세요.
-- `World/OfficeRampageGame.FloorIdentity.cs`: 로비 마감, 책상 의자, 층/방 안내, 4층 두 문과 비서 생성.
+- `World/Office_DestructionGame.FloorIdentity.cs`: 로비 마감, 책상 의자, 층/방 안내, 4층 두 문과 비서 생성.
 - 4층은 z=18/36의 문, z=42 이후 오른쪽 비서실입니다. 비서실 문은 x=6, z=46~50이며 비서 전달 동선도 이 문을 사용합니다. 구역을 옮길 때 JSON 벽과 코드의 문·비서 동선을 함께 수정하세요.
 - `Story/OfficeSecretaryIdle.cs`는 떨림만 담당하며 적/처치 수에 포함되지 않습니다.
 
@@ -221,7 +221,7 @@ Assets/OfficeRampage/Art/
 ## 그래픽 층 편집 연결 파일
 
 - `World/OfficeFloorPrefab.cs`: 저장된 실제 가구와 충돌체에서 배치/길찾기 정보 추출. 활성 Collider를 사용하므로 새 벽 복제도 반영. 시간별 이동 장애물인 미닫이 문은 길찾기 장애물에서 제외하고 실제 Collider로 잠금.
-- `World/OfficeRampageGame.PrefabFloors.cs`: 프리팹 인스턴스와 파괴 가구/포션/문/인물 연결. 편집용 인물 미리보기는 숨기고 회사 설정으로 실제 인물을 생성.
+- `World/Office_DestructionGame.PrefabFloors.cs`: 프리팹 인스턴스와 파괴 가구/포션/문/인물 연결. 편집용 인물 미리보기는 숨기고 회사 설정으로 실제 인물을 생성.
 - `Editor/OfficeFloorEditor.cs`: 층별 Prefab Mode 메뉴, 편집 화면 천장/외벽 숨김, 길찾기 검사.
 - `Resources/OfficeFloors`, `Art/FloorMaterials`: 저장된 실제 배치와 공유 재질. 프리팹 이름/경로와 .meta GUID 보존.
 - `OfficeFixedFloor.Load`는 프리팹을 우선 읽고 프리팹이 없을 때에만 이전 JSON으로 복구합니다. 실제 프리팹 수정에는 JSON 캐시가 사용되지 않습니다.

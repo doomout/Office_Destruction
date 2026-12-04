@@ -12,7 +12,7 @@
 
 라이선스: https://creativecommons.org/publicdomain/zero/1.0/ . 원본은 파일명만 변경했습니다. Unity 임포트 시 Vorbis 압축을 사용하며 음악은 Compressed In Memory, 짧은 효과음은 Decompress On Load입니다. 원본 파일과 출처별 SHA-256은 `combat-mix-manifest.json`, Kenney 동봉 라이선스는 `combat-mix-kenney-license.txt`에 있습니다.
 
-새 원본 위치는 `Assets/OfficeRampage/Resources/OfficeAudio/CombatMix/`입니다. 기존 `Music/` 곡들은 보존했지만 현재 음악 슬롯은 OfficeAudio.Load에서 위 두 곡으로 연결합니다. 음악을 직접 바꾸려면 이 새 파일을 교체하거나 Load의 매핑을 수정하세요. Music/office 파일만 교체해도 이번 매핑에는 반영되지 않습니다.
+새 원본 위치는 `Assets/Office_Destruction/Resources/OfficeAudio/CombatMix/`입니다. 기존 `Music/` 곡들은 보존했지만 현재 음악 슬롯은 OfficeAudio.Load에서 위 두 곡으로 연결합니다. 음악을 직접 바꾸려면 이 새 파일을 교체하거나 Load의 매핑을 수정하세요. Music/office 파일만 교체해도 이번 매핑에는 반영되지 않습니다.
 
 물건 타격과 피격은 이미 포함된 Kenney Impact Sounds의 Sfx/wood0~2, metal0~2, thud를 다시 사용합니다(https://kenney.nl/assets/impact-sounds, CC0). 이전 CombatRefresh/impact1~7의 사람 목소리 계열 타격음 매핑은 해제했습니다. 총소리는 기존 권총·기관총·샷건 소스를 유지했습니다.
 

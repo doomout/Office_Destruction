@@ -1,10 +1,10 @@
 ﻿$ErrorActionPreference = 'Stop'
 $source = "using System;`nusing System.Collections.Generic;`n"
 foreach ($name in @('Scripts/World/OfficeLayout.cs','Scripts/World/OfficeNavigation.cs','Scripts/Enemies/OfficeDefenseRules.cs','Scripts/Combat/OfficeCombatRules.cs')) {
-    $source += (Get-Content "$PSScriptRoot/../Assets/OfficeRampage/$name" -Raw -Encoding UTF8) -replace '(?m)^using [^;]+;\s*', ''
+    $source += (Get-Content "$PSScriptRoot/../Assets/Office_Destruction/$name" -Raw -Encoding UTF8) -replace '(?m)^using [^;]+;\s*', ''
 }
 $source += @'
-namespace OfficeRampage {
+namespace Office_Destruction {
 public static class ExpansionChecks {
 static void Check(bool ok, string msg) { if (!ok) throw new Exception(msg); }
 public static string Run() {
@@ -39,4 +39,4 @@ return "PASS: exact rank roster; "+layouts+" open layouts / "+spawns+" safe NPC 
 }}}
 '@
 Add-Type -TypeDefinition $source -Language CSharp
-[OfficeRampage.ExpansionChecks]::Run()
+[Office_Destruction.ExpansionChecks]::Run()

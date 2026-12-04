@@ -12333,7 +12333,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 649613e31e594594b138c05f68a43008, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OfficeRampage.OfficeProp
+  m_EditorClassIdentifier: Assembly-CSharp::Office_Destruction.OfficeProp
   game: {fileID: 0}
   room: 4
   health: 40
@@ -16211,7 +16211,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 649613e31e594594b138c05f68a43008, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OfficeRampage.OfficeProp
+  m_EditorClassIdentifier: Assembly-CSharp::Office_Destruction.OfficeProp
   game: {fileID: 0}
   room: 4
   health: 40
@@ -22173,7 +22173,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 649613e31e594594b138c05f68a43008, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OfficeRampage.OfficeProp
+  m_EditorClassIdentifier: Assembly-CSharp::Office_Destruction.OfficeProp
   game: {fileID: 0}
   room: 4
   health: 90
@@ -32483,7 +32483,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dfaa1c1e28769af49b5ca8c489897cec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OfficeRampage.OfficeHealingPotion
+  m_EditorClassIdentifier: Assembly-CSharp::Office_Destruction.OfficeHealingPotion
   game: {fileID: 0}
   room: 4
   visual: {fileID: 7348903335356972226}
@@ -35207,7 +35207,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 649613e31e594594b138c05f68a43008, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OfficeRampage.OfficeProp
+  m_EditorClassIdentifier: Assembly-CSharp::Office_Destruction.OfficeProp
   game: {fileID: 0}
   room: 4
   health: 90
@@ -52111,7 +52111,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 649613e31e594594b138c05f68a43008, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OfficeRampage.OfficeProp
+  m_EditorClassIdentifier: Assembly-CSharp::Office_Destruction.OfficeProp
   game: {fileID: 0}
   room: 4
   health: 55
@@ -52722,7 +52722,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 649613e31e594594b138c05f68a43008, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OfficeRampage.OfficeProp
+  m_EditorClassIdentifier: Assembly-CSharp::Office_Destruction.OfficeProp
   game: {fileID: 0}
   room: 4
   health: 90
@@ -61344,7 +61344,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3ee4e59bcee7e1246b50b29eb0c5434c, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OfficeRampage.OfficeRoofCutaway
+  m_EditorClassIdentifier: Assembly-CSharp::Office_Destruction.OfficeRoofCutaway
   height: 11.3
   renderers:
   - {fileID: 3936042803875136312}
@@ -62840,7 +62840,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 07f3c24b16b855346b389ad870dc97ac, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OfficeRampage.OfficeSlidingDoor
+  m_EditorClassIdentifier: Assembly-CSharp::Office_Destruction.OfficeSlidingDoor
   game: {fileID: 0}
   left: {fileID: 3283202374672860078}
   right: {fileID: 5408296342715161803}
@@ -68187,7 +68187,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 649613e31e594594b138c05f68a43008, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OfficeRampage.OfficeProp
+  m_EditorClassIdentifier: Assembly-CSharp::Office_Destruction.OfficeProp
   game: {fileID: 0}
   room: 4
   health: 40
@@ -71555,7 +71555,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dfaa1c1e28769af49b5ca8c489897cec, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OfficeRampage.OfficeHealingPotion
+  m_EditorClassIdentifier: Assembly-CSharp::Office_Destruction.OfficeHealingPotion
   game: {fileID: 0}
   room: 4
   visual: {fileID: 2698395808200655011}
@@ -74632,7 +74632,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 07f3c24b16b855346b389ad870dc97ac, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OfficeRampage.OfficeSlidingDoor
+  m_EditorClassIdentifier: Assembly-CSharp::Office_Destruction.OfficeSlidingDoor
   game: {fileID: 0}
   left: {fileID: 3530248074251885683}
   right: {fileID: 6809649052874732326}
@@ -84287,7 +84287,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e8709252b10c8724e8160b3eed6d7a8e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OfficeRampage.OfficeFloorPrefab
+  m_EditorClassIdentifier: Assembly-CSharp::Office_Destruction.OfficeFloorPrefab
   floorName: "\uB300\uD45C\uCE35 \xB7 \uACBD\uBE44\uACAC / \uBCF4\uB514\uAC00\uB4DC / \uB300\uD45C\xB7\uBE44\uC11C"
   floorSurface: {fileID: 420872374646731871}
   playerSpawn: {fileID: 7289760738725811492}

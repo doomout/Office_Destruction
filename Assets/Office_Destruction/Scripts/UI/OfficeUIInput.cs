@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-namespace OfficeRampage
+namespace Office_Destruction
 {
     // IMGUI is retained for drawing only. Runtime interactions come from Input System.
     public static class OfficeUIInput

@@ -1,7 +1,8 @@
 using System.Linq;
 using UnityEngine;
-namespace OfficeRampage
+namespace Office_Destruction
 {
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeFloorPrefab")]
     public sealed class OfficeFloorPrefab:MonoBehaviour
     {
         public string floorName;

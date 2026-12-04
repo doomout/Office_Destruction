@@ -1,9 +1,10 @@
 using UnityEngine;
-namespace OfficeRampage
+namespace Office_Destruction
 {
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeCharacterVisual")]
     public sealed partial class OfficeCharacterVisual : MonoBehaviour
     {
-        private OfficeRampageGame game;
+        private Office_DestructionGame game;
         private GameObject model;
         private Animation animationPlayer;
         private Vector3 previous;
@@ -11,7 +12,7 @@ namespace OfficeRampage
         private bool cinematicAction;
         private string playing;
         private static OfficeCharacterCatalog catalog;
-        public static void Attach(Transform root,OfficeRampageGame owner,bool boss)
+        public static void Attach(Transform root,Office_DestructionGame owner,bool boss)
         {
             if(catalog==null) catalog=Resources.Load<OfficeCharacterCatalog>("OfficeCharacters/Catalog");
             if(catalog==null) return;

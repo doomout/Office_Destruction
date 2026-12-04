@@ -1,9 +1,10 @@
 ﻿using UnityEngine;
-namespace OfficeRampage
+namespace Office_Destruction
 {
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeVisualEffect")]
     public sealed class OfficeVisualEffect : MonoBehaviour
     {
-        public OfficeRampageGame game;
+        public Office_DestructionGame game;
         public float life = 1, growth;
         public Vector3 velocity, spin;
         private void Update()

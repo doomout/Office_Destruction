@@ -1,9 +1,10 @@
 ﻿using UnityEngine;
-namespace OfficeRampage
+namespace Office_Destruction
 {
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeHealingPotion")]
     public sealed class OfficeHealingPotion : MonoBehaviour
     {
-        public OfficeRampageGame game;
+        public Office_DestructionGame game;
         public int room;
         public Transform visual;
         private bool collected;

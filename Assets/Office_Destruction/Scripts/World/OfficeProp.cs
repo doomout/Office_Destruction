@@ -1,10 +1,11 @@
 using UnityEngine;
 
-namespace OfficeRampage
+namespace Office_Destruction
 {
+    [UnityEngine.Scripting.APIUpdating.MovedFrom(true, "OfficeRampage", null, "OfficeProp")]
     public sealed class OfficeProp : MonoBehaviour
     {
-        public OfficeRampageGame game;
+        public Office_DestructionGame game;
         public int room;
         public float health = 50f;
         public Color debrisColor;

@@ -1,6 +1,6 @@
 using System;
 using UnityEngine;
-namespace OfficeRampage
+namespace Office_Destruction
 {
     [Serializable]
     public sealed class OfficeCompanySettings
