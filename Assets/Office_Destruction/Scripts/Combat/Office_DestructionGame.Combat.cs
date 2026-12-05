@@ -159,6 +159,8 @@ namespace Office_Destruction
             unit.warning.position = unit.transform.position + Vector3.up * .045f;
             unit.warning.rotation = Quaternion.LookRotation(forward);
             Color color = kind == 1 ? Cyan : kind == 2 ? new Color(1, .85f, .25f) : Orange;
+            if(kind==10){Shape(unit.warning,"Phone throw lane",new Vector3(0,0,range/2),new Vector3(1.4f,.025f,range),Orange,false);return;}
+            if(kind==11){DrawPaperFanWarning(unit.warning,range,70);return;}
             if(kind==9){Shape(unit.warning,"Staff tackle lane",new Vector3(0,0,range/2),new Vector3(1.5f,.025f,range),Orange,false);return;}
             if(kind==7){Shape(unit.warning,"Capture lane",new Vector3(0,0,range/2),new Vector3(1.7f,.025f,range),Orange,false);return;}
             if(kind==6){DrawExecutiveRing(unit.warning,range,Cyan);return;}
@@ -181,13 +183,15 @@ namespace Office_Destruction
             foreach (Transform part in unit.visual)
             {
                 if (part.name == "Baton") part.localRotation = Quaternion.Euler(-18 - Mathf.Sin(t * Mathf.PI) * 110, 0, 0);
-                if (part.name == "A4 hand") part.localPosition = new Vector3(.48f, 1.1f + Mathf.Sin(t * Mathf.PI) * .65f, .22f + t * .35f);
+                if (part.name == "A4 hand" || part.name == "Manager phone") part.localPosition = new Vector3(.48f, 1.1f + Mathf.Sin(t * Mathf.PI) * .65f, .22f + t * .35f);
                 if (part.name == "Sleeve" && part.localPosition.x > 0) part.localRotation = Quaternion.Euler(-Mathf.Sin(t * Mathf.PI) * 100, 0, 0);
             }
         }
         public void ReleaseDefenderAttack(OfficeDefender unit, int kind, Vector3 direction)
         {
             if(kind==9){unit.BeginStaffCharge(direction);audioBus.EnemyAttack("swing",unit.AimPoint,.3f);return;}
+            if(kind==10){ReleaseManagerPhone(unit,direction);return;}
+            if(kind==11){ReleaseDepartmentPaperFan(unit,direction);return;}
             if(kind==6){StartCoroutine(ExecutiveSonicWave(unit));return;}
             unit.visual.GetComponent<OfficeCharacterVisual>()?.PlayAction(kind>=2?"holding-right-shoot":"attack-melee-right");
             if(kind==3 || kind==4) { FireSecurityGun(unit,kind,direction); return; }

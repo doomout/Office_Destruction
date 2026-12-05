@@ -22,7 +22,7 @@ namespace Office_Destruction
         }
         private static bool IsHeldItem(string name)
         {
-            return name=="Weapon"||name=="Baton"||name=="A4 hand"||name=="Security weapon"||
+            return name=="Manager phone"||name=="Weapon"||name=="Baton"||name=="A4 hand"||name=="Security weapon"||
                 name=="Driver baton"||name=="Document stack"||name=="Approval device";
         }
         // Resolve active children because weapon switching destroys old meshes at the end of the frame.

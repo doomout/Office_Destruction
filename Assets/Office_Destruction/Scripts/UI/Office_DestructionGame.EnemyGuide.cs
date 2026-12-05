@@ -16,7 +16,9 @@ namespace Office_Destruction
             if(id==0)return "몸통 돌진\n주황색 직선 예고 후 최대 7m를 빠르게 돌진합니다. 한 번만 충돌 피해를 주며 장애물에 막힙니다.";
             if(id==1)return "방망이 근접 공격\n손에 든 방망이를 휘둘러 2.4m 이내의 전방을 공격합니다.";
             if(id==2)return "중거리 외침\n8m 거리, 전방 90도 부채꼴로 음파를 내보냅니다.";
-            if(id<=5)return "A4 연속 투척\n같은 방향으로 종이 5장을 차례로 날립니다.";
+            if(id==3)return "거대 전화기 투척\n사람 크기의 전화기를 전방 12m로 던집니다. 전화기는 장애물에 막힙니다.";
+            if(id==4)return "A4 직선 연속 투척\n같은 방향으로 종이 5장을 0.3초 간격으로 차례로 날립니다.";
+            if(id==5)return "A4 부채꼴 투척\n종이 7장을 전방 70도, 최대 16m 범위로 동시에 던집니다.";
             if(id<=9)return "음파 + A4 연속 투척\n가까운 음파 공격과 직선 종이 공격을 번갈아 사용합니다.";
             switch(id)
             {
@@ -37,7 +39,9 @@ namespace Office_Destruction
         private static string EnemyGuideTip(int id)
         {
             if(id<=2)return "대응: 바닥의 전방 범위를 보고 옆으로 이동하거나 거리를 벌리세요.";
-            if(id<=5)return "대응: 첫 종이를 피한 뒤에도 같은 사선으로 돌아가지 마세요.";
+            if(id==3)return "대응: 주황색 직선 예고를 보고 옆으로 피하세요. 전화기가 커서 정면에서 피하기 어렵습니다.";
+            if(id==4)return "대응: 첫 종이를 피한 뒤에도 같은 사선으로 돌아가지 마세요.";
+            if(id==5)return "대응: 노란색 부채꼴 예고 밖으로 이동하거나 가구 뒤로 피하세요.";
             if(id<=9)return "대응: 가까울 때는 음파, 멀 때는 종이의 진행 방향을 확인하세요.";
             switch(id)
             {

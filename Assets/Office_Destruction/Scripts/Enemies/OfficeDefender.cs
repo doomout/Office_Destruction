@@ -85,6 +85,9 @@ namespace Office_Destruction
         }
         // Rank attacks apply only to regular staff, never story specialists or guards.
         public bool JuniorStaff => !boss && !guard && !dog && storyRole==0 && companyRank>=0 && companyRank<=2;
+        public bool ManagerPhone => !boss && !guard && !dog && storyRole==0 && companyRank==3;
+        public bool DepartmentPaperFan => !boss && !guard && !dog && storyRole==0 && companyRank==5;
+        private bool managerPhoneReady;
         public bool AssistantShout => JuniorStaff && companyRank==2;
         private bool juniorVisualReady, staffCharging;
         private float staffChargeLeft;
@@ -146,6 +149,12 @@ namespace Office_Destruction
         {
             if (label != null && Camera.main != null) label.transform.rotation = Camera.main.transform.rotation;
             PrepareJuniorVisual();
+            if(ManagerPhone && !managerPhoneReady)
+            {
+                managerPhoneReady=true;
+                var paper=visual.Find("A4 hand");if(paper!=null)paper.gameObject.SetActive(false);
+                game.BuildManagerPhone(this);
+            }
             if(game.CombatLocked || !Alive || Dormant){CancelBossHook();CancelStaffCharge();return;}
             if(!game.IsCurrentRoom(room)){CancelStaffCharge();return;}
             if (!game.RunActive) return;
@@ -172,12 +181,12 @@ namespace Office_Destruction
                 return;
             }
             game.AnimateDefenderAttack(this, 0); attackClock -= dt;
-            int kind = guard ? securityWeapon : dog ? 0 : (boss || companyRank == OfficeCompanySettings.RepresentativeRank) ? attackNumber % 3 : companyRank < 0 ? 1 : companyRank == 0 ? 9 : companyRank == 1 ? 0 : companyRank == 2 ? 1 : companyRank <= 5 ? 2 : 1 + attackNumber % 2;
+            int kind = guard ? securityWeapon : dog ? 0 : (boss || companyRank == OfficeCompanySettings.RepresentativeRank) ? attackNumber % 3 : companyRank < 0 ? 1 : companyRank == 0 ? 9 : companyRank == 1 ? 0 : companyRank == 2 ? 1 : companyRank == 3 ? 10 : companyRank == 4 ? 2 : companyRank == 5 ? 11 : 1 + attackNumber % 2;
             if(storyRole>0)kind=storyRole==1||storyRole==5||storyRole==6?2:storyRole==2?6:storyRole==4?0:1+attackNumber%2;
-            float range = (kind==9?7:kind==6?8:kind == 3 ? 12f : kind == 4 ? 22f : kind == 0 ? 2.4f : kind == 1 ? (AssistantShout?8f:6f) : 16f) * RangeScale;
+            float range = (kind==10?12:kind==9?7:kind==6?8:kind == 3 ? 12f : kind == 4 ? 22f : kind == 0 ? 2.4f : kind == 1 ? (AssistantShout?8f:6f) : 16f) * RangeScale;
             if (attackClock <= 0 && toward.magnitude <= range && game.ClearDefenseSight(AimPoint, game.PlayerPosition + Vector3.up, transform, null))
             {
-                pendingAttack = kind; attackNumber++; windup = kind==6?1.1f:kind == 2 ? .9f : .8f;
+                pendingAttack = kind; attackNumber++; windup = kind==6?1.1f:(kind == 2 || kind==10 || kind==11) ? .9f : .8f;
                 lockedDirection = toward.sqrMagnitude > .01f ? toward.normalized : transform.forward;
                 transform.rotation = Quaternion.LookRotation(lockedDirection);
                 game.ShowDefenderWarning(this, kind, range, lockedDirection); return;
