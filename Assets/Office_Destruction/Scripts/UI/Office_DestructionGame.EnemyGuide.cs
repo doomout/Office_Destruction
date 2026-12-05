@@ -13,7 +13,9 @@ namespace Office_Destruction
         };
         private static string EnemyGuideAttack(int id)
         {
-            if(id<=2)return "전방 음파\n짧은 거리의 부채꼴 범위를 공격합니다.";
+            if(id==0)return "몸통 돌진\n주황색 직선 예고 후 최대 7m를 빠르게 돌진합니다. 한 번만 충돌 피해를 주며 장애물에 막힙니다.";
+            if(id==1)return "방망이 근접 공격\n손에 든 방망이를 휘둘러 2.4m 이내의 전방을 공격합니다.";
+            if(id==2)return "중거리 외침\n8m 거리, 전방 90도 부채꼴로 음파를 내보냅니다.";
             if(id<=5)return "A4 연속 투척\n같은 방향으로 종이 5장을 차례로 날립니다.";
             if(id<=9)return "음파 + A4 연속 투척\n가까운 음파 공격과 직선 종이 공격을 번갈아 사용합니다.";
             switch(id)

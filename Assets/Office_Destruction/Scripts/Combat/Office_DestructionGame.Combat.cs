@@ -159,6 +159,7 @@ namespace Office_Destruction
             unit.warning.position = unit.transform.position + Vector3.up * .045f;
             unit.warning.rotation = Quaternion.LookRotation(forward);
             Color color = kind == 1 ? Cyan : kind == 2 ? new Color(1, .85f, .25f) : Orange;
+            if(kind==9){Shape(unit.warning,"Staff tackle lane",new Vector3(0,0,range/2),new Vector3(1.5f,.025f,range),Orange,false);return;}
             if(kind==7){Shape(unit.warning,"Capture lane",new Vector3(0,0,range/2),new Vector3(1.7f,.025f,range),Orange,false);return;}
             if(kind==6){DrawExecutiveRing(unit.warning,range,Cyan);return;}
             if(kind==2&&unit.storyRole>0){DrawPaperFanWarning(unit.warning,range,unit.storyRole==1?70:60);return;}
@@ -167,7 +168,8 @@ namespace Office_Destruction
             else
                 for (int i = 0; i <= 12; i++)
                 {
-                    float angle = Mathf.Lerp(-35, 35, i / 12f);
+                    float halfAngle=unit.AssistantShout?45:35;
+                    float angle = Mathf.Lerp(-halfAngle, halfAngle, i / 12f);
                     Vector3 ray = Quaternion.Euler(0, angle, 0) * Vector3.forward;
                     var stripe = Shape(unit.warning, "Cone telegraph", ray * range / 2, new Vector3(.035f, .025f, range), color, false);
                     stripe.transform.localRotation = Quaternion.Euler(0, angle, 0);
@@ -185,10 +187,11 @@ namespace Office_Destruction
         }
         public void ReleaseDefenderAttack(OfficeDefender unit, int kind, Vector3 direction)
         {
+            if(kind==9){unit.BeginStaffCharge(direction);audioBus.EnemyAttack("swing",unit.AimPoint,.3f);return;}
             if(kind==6){StartCoroutine(ExecutiveSonicWave(unit));return;}
             unit.visual.GetComponent<OfficeCharacterVisual>()?.PlayAction(kind>=2?"holding-right-shoot":"attack-melee-right");
             if(kind==3 || kind==4) { FireSecurityGun(unit,kind,direction); return; }
-            float range = (kind == 0 ? 2.4f : kind == 1 ? 6 : 16) * unit.RangeScale;
+            float range = (kind == 0 ? 2.4f : kind == 1 ? (unit.AssistantShout?8:6) : 16) * unit.RangeScale;
             if (kind == 2)
             {
                 if(unit.storyRole>0){ReleasePaperFan(unit,direction,range);return;}
@@ -197,7 +200,7 @@ namespace Office_Destruction
             }
             Vector3 delta = player.position - unit.transform.position;
             float height = Mathf.Abs(delta.y); delta.y = 0;
-            if (delta.magnitude <= range && height < 1.5f * unit.RangeScale && Vector3.Dot(direction, delta.normalized) >= Mathf.Cos(35 * Mathf.Deg2Rad) && ClearDefenseSight(unit.AimPoint, player.position + Vector3.up, unit.transform, null))
+            if (delta.magnitude <= range && height < 1.5f * unit.RangeScale && Vector3.Dot(direction, delta.normalized) >= Mathf.Cos((unit.AssistantShout?45:35) * Mathf.Deg2Rad) && ClearDefenseSight(unit.AimPoint, player.position + Vector3.up, unit.transform, null))
             {
                 bool canPush=invulnerability<=0;
                 DefenderContact(unit.boss ? 20 : unit.dog ? 12 : 10);
@@ -206,8 +209,8 @@ namespace Office_Destruction
             audioBus.EnemyAttack(kind == 0 ? "swing" : "sonic", unit.AimPoint);
             for (int i = 0; i <= 12; i++)
             {
-                Vector3 ray = Quaternion.Euler(0, Mathf.Lerp(-35, 35, i / 12f), 0) * direction;
-                Fx(kind == 0 ? "Baton arc" : "Sonic wave", unit.AimPoint + ray * .5f, Vector3.one * .14f, kind == 0 ? Orange : Cyan, .4f, ray * range / .4f, .3f, PrimitiveType.Sphere);
+                Vector3 ray = Quaternion.Euler(0, Mathf.Lerp(unit.AssistantShout?-45:-35, unit.AssistantShout?45:35, i / 12f), 0) * direction;
+                Fx(kind == 0 ? "Baton arc" : "Sonic wave", unit.AimPoint + ray * .5f, Vector3.one * (unit.AssistantShout?.28f:.14f), kind == 0 ? Orange : Cyan, .4f, ray * range / .4f, .3f, PrimitiveType.Sphere);
             }
         }
         public void BossRaged() { StoryLine("대표: 감히 내 말을 거역해? 내가 누군지 몰라?",6); Notify("대표 분노! 이동속도와 공격 범위 50% 증가", 4); audioBus.Play("explosion", .5f); }

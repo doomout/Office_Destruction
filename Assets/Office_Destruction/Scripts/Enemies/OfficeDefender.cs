@@ -83,19 +83,79 @@ namespace Office_Destruction
         {
             if (label != null) label.text = displayName + "  " + Mathf.CeilToInt(Health) + " / " + MaxHealth + (Dormant ? "\n호위 보호 중" : Enraged ? "\n분노 +50%" : "");
         }
+        // Rank attacks apply only to regular staff, never story specialists or guards.
+        public bool JuniorStaff => !boss && !guard && !dog && storyRole==0 && companyRank>=0 && companyRank<=2;
+        public bool AssistantShout => JuniorStaff && companyRank==2;
+        private bool juniorVisualReady, staffCharging;
+        private float staffChargeLeft;
+        private Vector3 staffChargeDirection;
+        private Quaternion staffRestRotation;
+        private void PrepareJuniorVisual()
+        {
+            if(juniorVisualReady || !JuniorStaff)return;
+            juniorVisualReady=true;staffRestRotation=visual.localRotation;
+            var paper=visual.Find("A4 hand");if(paper!=null)paper.gameObject.SetActive(false);
+            if(companyRank!=1)return;
+            var bat=new GameObject("Baton").transform;bat.SetParent(visual,false);
+            var prefab=Resources.Load<GameObject>("OfficeWeapons/Bat");
+            if(prefab!=null)Instantiate(prefab,bat,false);
+            else
+            {
+                var fallback=GameObject.CreatePrimitive(PrimitiveType.Capsule);fallback.transform.SetParent(bat,false);
+                fallback.transform.localPosition=Vector3.forward*.5f;fallback.transform.localRotation=Quaternion.Euler(90,0,0);
+                fallback.transform.localScale=new Vector3(.14f,.6f,.14f);
+                var collider=fallback.GetComponent<Collider>();collider.enabled=false;Destroy(collider);
+            }
+            new GameObject("Grip").transform.SetParent(bat,false);
+        }
+        private void CancelStaffCharge()
+        {
+            if(!JuniorStaff)return;
+            staffCharging=false;staffChargeLeft=0;
+            if(pendingAttack>=0){pendingAttack=-1;attackClock=Mathf.Max(attackClock,1);}
+            if(warning!=null)warning.gameObject.SetActive(false);
+            if(juniorVisualReady)visual.localRotation=staffRestRotation;
+        }
+        public void BeginStaffCharge(Vector3 direction)
+        {
+            if(!JuniorStaff || companyRank!=0)return;
+            staffChargeDirection=direction.normalized;staffChargeLeft=7;staffCharging=true;
+        }
+        private bool TickStaffCharge(float dt)
+        {
+            if(!staffCharging)return false;
+            float distance=Mathf.Min(staffChargeLeft,11*dt);
+            // Short swept steps prevent crossing the player or thin obstacles on slow frames.
+            while(distance>0 && staffCharging)
+            {
+                float step=Mathf.Min(.15f,distance);Vector3 before=transform.position;
+                Move(staffChargeDirection*11,step/11);
+                float moved=Vector3.Distance(before,transform.position);distance-=step;staffChargeLeft-=step;
+                Vector3 delta=game.PlayerPosition-transform.position;float height=Mathf.Abs(delta.y);delta.y=0;
+                if(delta.sqrMagnitude<1.1f*1.1f && height<1.3f && game.ClearDefenseSight(AimPoint,game.PlayerPosition+Vector3.up,transform,null))
+                { game.DefenderContact(12);staffCharging=false; }
+                if(moved<step*.4f || staffChargeLeft<=0)staffCharging=false;
+            }
+            visual.localRotation=staffRestRotation*Quaternion.Euler(staffCharging?22:0,0,0);
+            if(!staffCharging){recovery=.65f;attackClock=2.4f;}
+            return true;
+        }
         internal bool paperBurstActive;
         internal bool PaperBurstInterrupted => distracted;
         private void Update()
         {
             if (label != null && Camera.main != null) label.transform.rotation = Camera.main.transform.rotation;
-            if(game.CombatLocked || !Alive || Dormant){CancelBossHook();return;}
-            if (!game.RunActive || !game.IsCurrentRoom(room)) return;
+            PrepareJuniorVisual();
+            if(game.CombatLocked || !Alive || Dormant){CancelBossHook();CancelStaffCharge();return;}
+            if(!game.IsCurrentRoom(room)){CancelStaffCharge();return;}
+            if (!game.RunActive) return;
             float dt = Time.deltaTime;
             bool frozen=TickFrozen(dt), stunned=TickStun(dt);
-            if(frozen || stunned) { CancelBossHook(); return; }
+            if(frozen || stunned) { CancelBossHook(); CancelStaffCharge(); return; }
             if (rising > 0) { rising = Mathf.Max(0, rising - dt); game.SetBossPose(this, 1 - rising); return; }
             if(boss && TickBossHook(dt))return;
-            if (TickDistraction(dt)) return;
+            if (TickDistraction(dt)) { CancelStaffCharge(); return; }
+            if(TickStaffCharge(dt))return;
             if (paperBurstActive) return;
             Vector3 toward = game.PlayerPosition - transform.position; toward.y = 0;
             if(PhaseTwo) { TickRobot(dt,toward); return; }
@@ -112,9 +172,9 @@ namespace Office_Destruction
                 return;
             }
             game.AnimateDefenderAttack(this, 0); attackClock -= dt;
-            int kind = guard ? securityWeapon : dog ? 0 : (boss || companyRank == OfficeCompanySettings.RepresentativeRank) ? attackNumber % 3 : companyRank <= 2 ? 1 : companyRank <= 5 ? 2 : 1 + attackNumber % 2;
+            int kind = guard ? securityWeapon : dog ? 0 : (boss || companyRank == OfficeCompanySettings.RepresentativeRank) ? attackNumber % 3 : companyRank < 0 ? 1 : companyRank == 0 ? 9 : companyRank == 1 ? 0 : companyRank == 2 ? 1 : companyRank <= 5 ? 2 : 1 + attackNumber % 2;
             if(storyRole>0)kind=storyRole==1||storyRole==5||storyRole==6?2:storyRole==2?6:storyRole==4?0:1+attackNumber%2;
-            float range = (kind==6?8:kind == 3 ? 12f : kind == 4 ? 22f : kind == 0 ? 2.4f : kind == 1 ? 6f : 16f) * RangeScale;
+            float range = (kind==9?7:kind==6?8:kind == 3 ? 12f : kind == 4 ? 22f : kind == 0 ? 2.4f : kind == 1 ? (AssistantShout?8f:6f) : 16f) * RangeScale;
             if (attackClock <= 0 && toward.magnitude <= range && game.ClearDefenseSight(AimPoint, game.PlayerPosition + Vector3.up, transform, null))
             {
                 pendingAttack = kind; attackNumber++; windup = kind==6?1.1f:kind == 2 ? .9f : .8f;
