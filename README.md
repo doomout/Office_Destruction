@@ -1,4 +1,4 @@
-# 게임 소개
+﻿# 게임 소개
 
 주말 출근을 강요받은 직장인이 사무실을 돌파하는 **Unity 3D 3인칭 액션 게임**입니다.
 
@@ -26,8 +26,8 @@
 
 | 스토리 모드 | 무한 파괴 모드 |
 | :---: | :---: |
-| [![스토리 모드 영상](https://img.youtube.com/vi/zEjCfwPt0rI/hqdefault.jpg)](https://youtu.be/zEjCfwPt0rI) | [![무한 파괴 모드 영상](https://img.youtube.com/vi/bJ07V904Bd4/hqdefault.jpg)](https://youtu.be/bJ07V904Bd4) |
-| [스토리 플레이 보기](https://youtu.be/zEjCfwPt0rI) | [무한 파괴 플레이 보기](https://youtu.be/bJ07V904Bd4) |
+| [![스토리 모드 영상](https://i9.ytimg.com/vi/zKvLlKIpuB0/mq3.jpg?sqp=CJzvztgG-oaymwEmCMACELQB8quKqQMa8AEB-AHUBoAC4AOKAgwIABABGE4gWihlMA8=&rs=AOn4CLBKlSWiY0o9Ozkv1XXw0aKvDjl4Fg)](https://youtu.be/zKvLlKIpuB0) | [![무한 파괴 모드 영상](https://i9.ytimg.com/vi_webp/SNjqFRsxYmo/mq3.webp?sqp=CJzvztgG-oaymwEmCMACELQB8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGCogYShyMA8=&rs=AOn4CLAdIHVcKEcimtyd892f4e6oqzrI_Q)](https://youtu.be/SNjqFRsxYmo) |
+| [스토리 플레이 보기](https://youtu.be/zKvLlKIpuB0) | [무한 파괴 플레이 보기](https://youtu.be/SNjqFRsxYmo) |
 
 ## 실행 환경과 시작
 
