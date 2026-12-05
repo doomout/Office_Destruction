@@ -15,18 +15,28 @@ namespace Office_Destruction
             if(robotState==0)
             {
                 model.Swing(0);
-                bool dash=robotAttacks%4==2 && toward.magnitude<=30;
-                bool ranged=!dash && (robotAttacks%4==3 || toward.magnitude>10);
-                float range=ranged?70:dash?30:9;
+                bool stomp=robotAttacks%6==2 && toward.magnitude<=19;
+                bool missiles=robotAttacks%6==4;
+                bool dash=robotAttacks%6==1 && toward.magnitude<=30;
+                bool ranged=!stomp&&!missiles&&!dash && (robotAttacks%6==3 || toward.magnitude>10);
+                float range=missiles?70:stomp?19:ranged?70:dash?30:9;
                 if(robotClock<=0 && toward.magnitude<=range && game.ClearDefenseSight(AimPoint,game.PlayerPosition+Vector3.up,transform,null))
                 {
                     robotDirection=toward.sqrMagnitude>.01f?toward.normalized:transform.forward;
                     transform.rotation=Quaternion.LookRotation(robotDirection);
-                    robotState=ranged?6:dash?2:1;robotClock=ranged?.65f:dash?.55f:.4f;robotHit=false;
-                    game.ShowDefenderWarning(this,ranged?2:dash?5:0,range,robotDirection);
+                    robotState=stomp?7:missiles?8:ranged?6:dash?2:1;robotClock=stomp?1.1f:missiles?.8f:ranged?.65f:dash?.55f:.4f;robotHit=false;
+                    visual.GetComponent<OfficeMechSkin>()?.Action(stomp?"Kick":missiles||ranged?"Shoot":dash?"Run":"SwordSlash",robotClock+.5f);
+                    game.ShowDefenderWarning(this,stomp?6:missiles||ranged?2:dash?5:0,range,robotDirection);
                 }
                 else if(toward.magnitude>5) Move(toward.normalized*7.5f,dt);
                 return;
+            }
+            if(robotState==7||robotState==8)
+            {
+                if(robotClock>0)return;
+                if(warning!=null)warning.gameObject.SetActive(false);
+                if(robotState==7)game.RobotShockwave(this);else game.RobotMissiles(this);
+                robotState=5;robotClock=1.8f;robotAttacks++;return;
             }
             if(robotState==6)
             {

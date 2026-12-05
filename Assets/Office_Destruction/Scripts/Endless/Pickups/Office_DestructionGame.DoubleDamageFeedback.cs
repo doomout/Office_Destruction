@@ -20,7 +20,7 @@ namespace Office_Destruction
         }
         private void TickDoubleDamageVisual(float dt)
         {
-            if(!endlessMode||endlessDoubleDamageLeft<=0||ended){ClearDoubleDamageVisual();return;}
+            if(DamageBoostLeft<=0||ended){ClearDoubleDamageVisual();return;}
             if(doubleDamageAura==null)
             {
                 doubleDamageAura=new GameObject("Player double damage aura").transform;doubleDamageAura.SetParent(player,false);
@@ -47,14 +47,14 @@ namespace Office_Destruction
         }
         private void DrawDoubleDamageBadge()
         {
-            if(endlessDoubleDamageLeft<=0||ended||combatLocked)return;
+            if(DamageBoostLeft<=0||ended||combatLocked)return;
             EnsureCompactStyles();float pulse=doubleDamagePickupFlash>0?.5f+.5f*Mathf.Sin(doubleDamageVisualClock*12):1;
-            Color accent=endlessDoubleDamageLeft<=3?Color.Lerp(Orange,DoubleDamagePurple,.5f+.5f*Mathf.Sin(doubleDamageVisualClock*8)):Color.Lerp(DoubleDamagePurple,Color.white,pulse*.35f);
+            Color accent=DamageBoostLeft<=3?Color.Lerp(Orange,DoubleDamagePurple,.5f+.5f*Mathf.Sin(doubleDamageVisualClock*8)):Color.Lerp(DoubleDamagePurple,Color.white,pulse*.35f);
             Box(new Rect(1048,512,136,65),accent);Box(new Rect(1051,515,130,59),new Color(.07f,.02f,.12f,.96f));
             var big=new GUIStyle(hudNumber){fontSize=32,fontStyle=FontStyle.Bold};big.normal.textColor=accent;
             GUI.Label(new Rect(1055,515,68,42),"×2",big);
-            GUI.Label(new Rect(1120,523,58,30),endlessDoubleDamageLeft.ToString("0.0"),hudNumber);
-            Box(new Rect(1056,565,120*Mathf.Clamp01(endlessDoubleDamageLeft/20),5),accent);
+            GUI.Label(new Rect(1120,523,58,30),DamageBoostLeft.ToString("0.0"),hudNumber);
+            Box(new Rect(1056,565,120*Mathf.Clamp01(DamageBoostLeft/20),5),accent);
         }
     }
 }

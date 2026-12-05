@@ -29,7 +29,7 @@ namespace Office_Destruction
                 case 18:return "몽둥이 근접 공격\n짧은 거리의 전방 범위를 타격합니다.";
                 case 19:return "권총 사격\n플레이어 방향으로 총알 한 발을 발사합니다.";
                 case 20:return "장거리 샷건\n전방으로 총알 5발을 펼쳐 발사합니다.";
-                default:return "거대 광선검 + 돌진 + 플라스마 + 갈고리\n근접 베기와 빠른 돌진, 원거리 사격으로 압박하며 플레이어를 끌어당깁니다.";
+                default:return "광선검 · 돌진 · 플라스마 · 갈고리 · 충격파 · 미사일\n원형 충격파는 점프로, 3발 미사일은 착탄 원 밖으로 피하세요.";
             }
         }
         private static string EnemyGuideTip(int id)
@@ -50,7 +50,7 @@ namespace Office_Destruction
                 case 18:return "타격 직전에 거리를 벌리세요. 대표를 공격하려면 경비까지 처치해야 합니다.";
                 case 19:return "사격 방향을 보고 옆으로 피하세요. 대표를 공격하려면 경비까지 처치해야 합니다.";
                 case 20:return "멀리 있어도 안전하지 않습니다. 펼쳐지는 탄환의 사선을 벗어나세요.";
-                default:return "광선검 정면과 돌진 경로를 피하세요. 멀어져도 플라스마와 갈고리가 날아옵니다.\n체력이 20% 이하가 되면 위성 버튼이 등장합니다.";
+                default:return "보라색 ×2 보급을 주우면 20초 동안 공격력이 2배가 됩니다.\n체력 20% 이하 또는 전투 60초 생존 시 위성 버튼이 등장합니다.";
             }
         }
         private void DrawEnemyGuide()

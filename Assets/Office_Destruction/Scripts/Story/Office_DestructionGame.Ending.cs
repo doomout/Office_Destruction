@@ -22,7 +22,7 @@ namespace Office_Destruction
             if(endingPlaying || ended) return;
             ClearDecoy(); whirlwindLeft=whirlwindReady=0;
             storySkipRequested=false;
-            endingPlaying=true; combatLocked=true;
+            endingPlaying=true; combatLocked=true;ClearBossCombatForCinematic();bossDoubleDamageLeft=0;ClearDoubleDamageVisual();
             endingLine=EndingLines[Random.Range(0,EndingLines.Length)];
             if(unit.label!=null) unit.label.gameObject.SetActive(false);
             if(unit.flames!=null) unit.flames.gameObject.SetActive(false);

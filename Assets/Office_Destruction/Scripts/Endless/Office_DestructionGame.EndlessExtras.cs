@@ -6,7 +6,7 @@ namespace Office_Destruction
         private bool endlessSaber;
         private float endlessDoubleDamageLeft,endlessDemonLeft,endlessTrafficLeft,endlessCarClock,endlessDemonAttack;
         private Transform endlessDemon;
-        public float PlayerDamage(float amount)=>amount*(endlessMode&&endlessDoubleDamageLeft>0?2:1);
+        public float PlayerDamage(float amount)=>amount*(DamageBoostLeft>0?2:1);
         private void RegisterDefeatCombo(OfficeDefender unit)
         {
             if(unit.dog||unit.boss||skillDamageDepth>0)return;

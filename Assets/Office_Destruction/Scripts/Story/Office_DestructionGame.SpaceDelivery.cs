@@ -55,6 +55,7 @@ namespace Office_Destruction
             pilot.SetParent(world,true);robot.SetParent(world,true);
             var upper=new GameObject("Robot upper wreck").transform;upper.SetParent(robot,false);upper.localPosition=Vector3.up*3.44f;
             var lower=new GameObject("Robot lower wreck").transform;lower.SetParent(robot,false);
+            robot.GetComponent<OfficeMechSkin>()?.PrepareWreck();
             var parts=new List<Transform>();foreach(Transform child in robot) if(child!=upper && child!=lower) parts.Add(child);
             foreach(var part in parts) part.SetParent(part.localPosition.y>3.44f?upper:lower,true);
             Vector3 upperStart=upper.localPosition,pilotStart=pilot.position;Quaternion pilotRotation=pilot.rotation;

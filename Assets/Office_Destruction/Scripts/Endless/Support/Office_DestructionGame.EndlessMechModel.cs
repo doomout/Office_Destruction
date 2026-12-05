@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 namespace Office_Destruction
 {
     public sealed partial class Office_DestructionGame
@@ -32,6 +32,7 @@ namespace Office_Destruction
             var pilot=new GameObject("Player cockpit pilot").transform;pilot.SetParent(root,false);pilot.localPosition=new Vector3(0,3.2f,1);pilot.localScale=Vector3.one*.65f;
             BuildPerson(pilot,false);var visual=pilot.GetComponent<OfficeCharacterVisual>();if(visual!=null)visual.enabled=false;
             RobotPart(root,"Cockpit bottom frame",new Vector3(0,3.1f,1.05f),new Vector3(1.5f,.25f,.35f),steel);
+            var skin=OfficeMechSkin.Attach(root,this);if(skin!=null){skin.RightWeapon=endlessMechSword;skin.LeftWeapon=endlessMechOtherSword;}
         }
     }
 }

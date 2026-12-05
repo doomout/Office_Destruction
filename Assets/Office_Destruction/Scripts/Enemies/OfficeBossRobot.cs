@@ -17,6 +17,7 @@ namespace Office_Destruction
             blade.transform.localPosition=new Vector3(0,0,3.1f);blade.transform.localScale=new Vector3(.32f,.65f,6.2f);
             blade.GetComponent<Collider>().enabled=false;Destroy(blade.GetComponent<Collider>());blade.GetComponent<Renderer>().sharedMaterial=bladeMaterial;
             var light=blade.AddComponent<Light>();light.color=Color.cyan;light.range=9;light.intensity=3;
+            var skin=GetComponent<OfficeMechSkin>();if(skin!=null)skin.RightWeapon=sword;
             Swing(0);
         }
         public void Swing(float progress)

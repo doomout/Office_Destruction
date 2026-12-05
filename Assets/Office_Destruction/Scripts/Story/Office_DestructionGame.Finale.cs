@@ -14,6 +14,7 @@ namespace Office_Destruction
         public bool OrbitalRequested { get { return orbitalRequested; } }
         private void ResetFinale()
         {
+            ResetBossSupport();CancelRobotPatterns();
             orbitalRequested=orbitalReady=orbitalUsed=finaleCamera=false;orbitalZoomStage=0;robotDeliveryStage=0;bossEjected=false;
             orbitalDropRoutine=null;orbitalDropVisual=null;orbitalDropElapsed=0;
             RenderSettings.fog=true;
@@ -59,6 +60,7 @@ namespace Office_Destruction
                 RobotPart(arm,"Forearm",new Vector3(0,-1.1f,.15f),new Vector3(.95f,1.6f,1.1f),steel);
                 RobotPart(arm,"Fist cannon",new Vector3(0,-1.8f,.6f),new Vector3(1.1f,.9f,1.4f),red);
             }
+            OfficeMechSkin.Attach(robot,this,bossUnit);
             yield return DeliverRobotFromOrbit(robot);
             robot.localPosition=Vector3.up*35;
             Vector3 target=bossUnit.transform.position+Vector3.up*3;
@@ -82,6 +84,7 @@ namespace Office_Destruction
         public void RequestOrbitalWeapon()
         {
             if(orbitalRequested || bossUnit==null || !bossUnit.PhaseTwo || ended) return;
+            if(bossSupply!=null){bossSupply.gameObject.SetActive(false);Destroy(bossSupply.gameObject);bossSupply=null;}
             storySkipRequested=false;
             StoryLine(executiveAccessGranted?"결재 권한 인증 · 대표의 위성 장비를 사용할 수 있다.":"위성 장비 비상 권한 인증 · 마지막 기회다.",7);
             orbitalRequested=true;orbitalDropElapsed=0;combatLocked=true;ClearBossCombatForCinematic();

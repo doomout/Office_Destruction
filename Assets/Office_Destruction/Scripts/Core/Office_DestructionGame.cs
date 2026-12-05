@@ -384,6 +384,7 @@ namespace Office_Destruction
             if(meteorActive){TickMeteor(dt);UpdateCamera();return;}
             if(endlessMode)TickEndless(dt);else TickOrbitalReward(dt);
             if (CombatLocked) { UpdateCamera(); return; }
+            TickBossSupport(dt);if(CombatLocked){UpdateCamera();return;}
             cooldown -= dt; comboLeft -= dt; noticeLeft -= dt; invulnerability -= dt;
             if (comboLeft <= 0) combo = 0;
             if (mouse != null && Cursor.lockState == CursorLockMode.Locked)
@@ -621,7 +622,7 @@ namespace Office_Destruction
             GUI.Label(new Rect(38, 627, 290, 28), "체력  " + Mathf.CeilToInt(hp)+" / "+StoryMaxHealth, labelStyle);
             Box(new Rect(38, 667, 285, 10), new Color(.2f, .25f, .3f));
             Box(new Rect(38, 667, 285 * Mathf.Clamp01(hp / StoryMaxHealth), 10), invulnerability > 0 ? Orange : Cyan);
-            DrawStoryWeaponCard(); DrawSprintHUD();
+            DrawStoryWeaponCard(); DrawSprintHUD(); DrawBossSupport();
             DrawExpansionOverlay();
             if (ended || paused)
             {

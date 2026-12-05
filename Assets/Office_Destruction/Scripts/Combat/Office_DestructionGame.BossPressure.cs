@@ -49,6 +49,7 @@ namespace Office_Destruction
         }
         private void ClearBossCombatForCinematic()
         {
+            CancelRobotPatterns();
             foreach(var unit in defenders)if(unit!=null)unit.CancelCombatForCinematic();
             foreach(var projectile in world.GetComponentsInChildren<OfficeProjectile>())
             {projectile.gameObject.SetActive(false);Destroy(projectile.gameObject);}
