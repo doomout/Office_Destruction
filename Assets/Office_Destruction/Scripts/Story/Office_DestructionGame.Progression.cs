@@ -119,21 +119,38 @@ namespace Office_Destruction
             if(!storyRewardOpen)return;
             storyRewardOpen=false;StopAllCoroutines();combatLocked=false;
         }
+        private string ElevatorMission(int floor)
+        {
+            switch(floor)
+            {
+                case 2:return "2층 · 사무실\n업무 서버 3개 파괴 + [방어 담당] 3명 처치\n동료 구출은 선택 · 근태 서버 파괴 후 동료에게 다가가 E";
+                case 3:return "3층 · 보고서 회의실\n최우선: 결재 담당 처치 → 임원 보호막 해제\n임원 2명 + 지원 인원 4명, 총 6명을 모두 처치하면 다음 층 개방";
+                case 4:return "4층 · 임원실\n최우선: 결재 담당 처치 → 임원 보호막 해제\n임원 2명 + 지원 인원 4명, 총 6명을 모두 처치하면 다음 층 개방";
+                case 5:return "5층 · 이사회실\n최우선: 결재 담당 처치 → 임원 보호막 해제\n임원 2명 + 지원 인원 4명 전원 처치 → 대표실 결재 권한 획득";
+                case 6:return "6층 · 대표층\n경비견 5마리 → 보디가드 5명 → 대표 순서로 돌파\n각 구역의 호위를 모두 처치해야 다음 구역으로 진행할 수 있습니다.";
+                default:return "다음 층의 임무를 확인하세요.";
+            }
+        }
         private void DrawElevatorReward()
         {
             Box(new Rect(0,0,1280,720),new Color(.015f,.025f,.045f,.95f));
-            GUI.Label(new Rect(100,110,1080,65),"엘리베이터 · "+storyRewardFloor+"층 → "+(storyRewardFloor+1)+"층",menuTitle);
-            GUI.Label(new Rect(100,190,1080,45),"보상 하나를 선택하세요. 이번 플레이 동안 적용됩니다.",menuText);
+            GUI.Label(new Rect(100,38,1080,65),"엘리베이터 · "+storyRewardFloor+"층 → "+(storyRewardFloor+1)+"층",menuTitle);
+            Box(new Rect(100,120,1080,195),Navy);
+            var missionHeading=new GUIStyle(menuHeading){fontSize=25};missionHeading.normal.textColor=Cyan;
+            var missionText=new GUIStyle(menuText){fontSize=25,wordWrap=true};
+            GUI.Label(new Rect(120,134,1040,40),"다음 층 임무",missionHeading);
+            GUI.Label(new Rect(120,181,1040,122),ElevatorMission(storyRewardFloor+1),missionText);
+            GUI.Label(new Rect(100,329,1080,40),"임무를 확인한 뒤 보상 하나를 선택해 출발하세요.",menuText);
             string[] titles={"법인카드","산재 처리","퇴근 본능"};
             string[] descriptions={"권총 200 · 샷건 100\n로켓 20발로 보충\n비밀 무기·더미 제외","최대 체력 +20\n체력 +40 회복\n최대 체력 상한 160","달리기 회복 속도 +25%\n반복 선택 시 합산\n최대 +75%"};
             for(int i=0;i<3;i++)
             {
-                float x=100+i*370;Box(new Rect(x,270,340,260),Navy);
-                GUI.Label(new Rect(x+20,288,300,48),titles[i],menuHeading);
-                GUI.Label(new Rect(x+20,350,300,105),descriptions[i],menuText);
-                if(MenuButton(new Rect(x+20,465,300,48),"선택",true)){ChooseElevatorReward(i);return;}
+                float x=100+i*370;Box(new Rect(x,380,340,250),Navy);
+                GUI.Label(new Rect(x+20,394,300,48),titles[i],menuHeading);
+                GUI.Label(new Rect(x+20,449,300,105),descriptions[i],menuText);
+                if(MenuButton(new Rect(x+20,565,300,48),"선택하고 출발",true)){ChooseElevatorReward(i);return;}
             }
-            GUI.Label(new Rect(100,565,1080,36),"현재 최대 체력 "+storyMaxHealth+" · 달리기 회복 +"+(storySprintStacks*25)+"%  |  Esc: 일시정지",menuSmall);
+            GUI.Label(new Rect(100,651,1080,36),"현재 최대 체력 "+storyMaxHealth+" · 달리기 회복 +"+(storySprintStacks*25)+"%  |  Esc: 일시정지",menuSmall);
         }
     }
 }
