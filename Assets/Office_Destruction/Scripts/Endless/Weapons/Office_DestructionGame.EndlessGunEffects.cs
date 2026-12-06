@@ -30,13 +30,7 @@ namespace Office_Destruction
         private Vector3 EndlessGunMuzzle()=>weapon.TransformPoint(endlessWeapon==8?new Vector3(0,.15f,1.02f):new Vector3(0,.2f,.94f));
         private Vector3 EndlessAimDirection(Vector3 origin,float range)
         {
-            Vector3 target=view.transform.position+view.transform.forward*range;float nearest=range;
-            foreach(var hit in Physics.RaycastAll(view.transform.position,view.transform.forward,range,~0,QueryTriggerInteraction.Ignore))
-            {
-                if(IsPlayerCollider(hit.collider)||hit.distance>=nearest)continue;
-                nearest=hit.distance;target=hit.point;
-            }
-            return (target-origin).normalized;
+            return PlayerAimDirection(origin,range);
         }
         private void ElectricDischarge(Vector3 start,Vector3 end)
         {

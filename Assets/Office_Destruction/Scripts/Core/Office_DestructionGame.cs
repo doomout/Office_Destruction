@@ -478,13 +478,34 @@ namespace Office_Destruction
             view.transform.position += Random.insideUnitSphere * shake * .06f;
         }
 
+        // Resolve the screen centre from the shooter's depth, not the camera's distance.
+        // The second ray from the shooter still determines obstruction and weapon range.
+        private Vector3 PlayerAimDirection(Vector3 origin, float range)
+        {
+            Ray ray=view.ViewportPointToRay(new Vector3(.5f,.5f,0));
+            float depth=Mathf.Max(0,Vector3.Dot(origin-ray.origin,ray.direction));
+            Vector3 start=ray.GetPoint(depth);
+            Vector3 target=start+ray.direction*range;
+            if(AimHit(start,ray.direction,range,out var hit))target=hit.point;
+            Vector3 delta=target-origin;
+            return delta.sqrMagnitude>.0001f?delta.normalized:ray.direction;
+        }
+        private void DrawAimReticle()
+        {
+            // Geometry avoids font-dependent glyph bearings and baseline offsets.
+            Box(new Rect(630,358,20,4),Color.black);
+            Box(new Rect(638,350,4,20),Color.black);
+            Box(new Rect(631,359,18,2),Color.white);
+            Box(new Rect(639,351,2,18),Color.white);
+        }
+
         private bool AimHit(Vector3 origin, Vector3 direction, float range, out RaycastHit closest)
         {
             closest = default;
             float distance = range + 1;
             foreach (var hit in Physics.RaycastAll(origin, direction, range, ~0, QueryTriggerInteraction.Ignore))
             {
-                if (hit.collider.gameObject == player.gameObject || hit.distance >= distance) continue;
+                if (IsPlayerCollider(hit.collider) || hit.distance >= distance) continue;
                 closest = hit; distance = hit.distance;
             }
             return distance <= range;
@@ -617,7 +638,7 @@ namespace Office_Destruction
             if (endingPlaying || (ended && won)) { DrawEndingScreen(); GUI.matrix = previous; return; }
             DrawStoryTopStrip();
             DrawCompactNotice(); DrawStoryObjectives(); DrawStorySkipButton();
-            GUI.Label(new Rect(627, 342, 30, 32), "+", titleStyle);
+            DrawAimReticle();
             Box(new Rect(22, 617, 320, 80), Navy);
             GUI.Label(new Rect(38, 627, 290, 28), "체력  " + Mathf.CeilToInt(hp)+" / "+StoryMaxHealth, labelStyle);
             Box(new Rect(38, 667, 285, 10), new Color(.2f, .25f, .3f));

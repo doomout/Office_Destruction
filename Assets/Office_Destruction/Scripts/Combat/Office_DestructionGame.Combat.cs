@@ -77,9 +77,7 @@ namespace Office_Destruction
             audioBus.Weapon(weaponIndex);
             float range = OfficeCombatRules.Ranges[weaponIndex];
             Vector3 origin = player.position + Vector3.up * 1.35f;
-            Vector3 aimPoint = view.transform.position + view.transform.forward * range;
-            if (AimHit(view.transform.position, view.transform.forward, range, out var aim)) aimPoint = aim.point;
-            Vector3 direction = (aimPoint - origin).normalized;
+            Vector3 direction = PlayerAimDirection(origin, range);
             if (weaponIndex <= 1)
             {
                 normalStrikeWeapon=weaponIndex; batStrike = weaponIndex == 0;
@@ -100,7 +98,7 @@ namespace Office_Destruction
             }
             if (weaponIndex == 6)
             {
-                SpawnProjectile(origin + direction * .5f, direction, player, true, true, 25, range, 120, 1);
+                SpawnProjectile(origin, direction, player, true, true, 25, range, 120, 1);
                 return;
             }
             float power = weaponIndex == 3 ? 12 : 32;

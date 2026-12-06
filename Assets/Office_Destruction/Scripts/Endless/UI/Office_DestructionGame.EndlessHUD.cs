@@ -15,7 +15,7 @@ namespace Office_Destruction
             Box(new Rect(38,665,270,9),new Color(.2f,.25f,.3f));Box(new Rect(38,665,270*endlessArmor/100,9),Cyan);
             string amount=EndlessMechActive?endlessMechLeft.ToString("0.0")+"초 탑승":endlessSaber?"무제한":endlessWeapon>=7?endlessSpecialAmmo.ToString():endlessWeapon==4?(3-decoysUsed[1]).ToString():ammunition[weaponIndex]<0?"무제한":ammunition[weaponIndex].ToString();
             DrawEquippedWeaponCard(EndlessMechActive?16:endlessWeapon,endlessSaber&&!EndlessMechActive,amount.Replace("무제한","∞").Replace("초 탑승","s"),EndlessMechActive?"L / R":"E",!endlessSaber&&!EndlessMechActive&&(endlessWeapon>=7?endlessSpecialAmmo==0:ammunition[weaponIndex]==0));
-            GUI.Label(new Rect(623,338,35,35),"+",labelStyle);DrawWeaponSkills();DrawSprintHUD();
+            DrawAimReticle();DrawWeaponSkills();DrawSprintHUD();
             if(weaponIndex==4)DrawDecoyHUD();
             DrawCompactPickup();
             DrawCompactNotice();DrawDoubleDamageBadge();
