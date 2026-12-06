@@ -16,6 +16,7 @@ namespace Office_Destruction
         private static readonly string[] iconNames={"bat","hammer","pistol","machinegun","decoy","shotgun","rocket","bfg"};
         private void DrawWeaponIcon(Rect area,int type,Color color)
         {
+            if(type==0){DrawEquippedWeaponIcon(area,0,true,color);return;}
             if(type==7 && orbitalRequested)
             {
                 GUI.DrawTexture(area,RedButtonIcon(),ScaleMode.ScaleToFit,true);return;
@@ -31,6 +32,7 @@ namespace Office_Destruction
             EnsureMenuStyles();
             for(int i=0;i<8;i++)
             {
+                if(i==1)continue;
                 float x=345+i*113; bool locked=i==7 && !(orbitalReady || (bfgReady && !bfgUsed));
                 Rect slot=new Rect(x,580,106,84); bool empty=ammunition[i]==0;
                 Box(slot,i==weaponIndex?new Color(.06f,.37f,.4f):Navy);

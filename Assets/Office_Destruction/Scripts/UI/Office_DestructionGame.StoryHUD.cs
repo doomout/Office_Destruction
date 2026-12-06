@@ -31,7 +31,7 @@ namespace Office_Destruction
         private void DrawStoryWeaponCard()
         {
             string amount=weaponIndex==4?Mathf.Max(0,DecoysPerOffice-decoysUsed[current.number]).ToString():weaponIndex==7?(orbitalReady||(bfgReady&&!bfgUsed)?"1":"0"):ammunition[weaponIndex]<0?"무제한":ammunition[weaponIndex].ToString();
-            DrawEquippedWeaponCard(weaponIndex,false,amount=="무제한"?"∞":amount,(weaponIndex+1)+" / 1–8",ammunition[weaponIndex]==0);
+            DrawEquippedWeaponCard(weaponIndex,weaponIndex==0,amount=="무제한"?"∞":amount,(weaponIndex+1)+" / 1,3–8",ammunition[weaponIndex]==0);
         }
     }
 }

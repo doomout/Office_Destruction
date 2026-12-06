@@ -351,7 +351,7 @@ namespace Office_Destruction
         {
             if(endlessMode&&!endlessEquipAllowed)return;
             if (whirlwindLeft > 0 || thunderLeft>0) return;
-            if (index < 0 || index > 7 || (index == 7 && (!bfgReady || bfgUsed) && !orbitalReady)) return;
+            if (index < 0 || index > 7 || (index == 1 && (!endlessMode || endlessWeapon != 12)) || (index == 7 && (!bfgReady || bfgUsed) && !orbitalReady)) return;
             weapon.localScale=Vector3.one;
             weaponIndex = index;
             for (int i = weapon.childCount - 1; i >= 0; i--)
@@ -399,7 +399,7 @@ namespace Office_Destruction
                 input.x = (keys.dKey.isPressed ? 1 : 0) - (keys.aKey.isPressed ? 1 : 0);
                 input.y = (keys.wKey.isPressed ? 1 : 0) - (keys.sKey.isPressed ? 1 : 0);
                 if (keys.digit1Key.wasPressedThisFrame) SetWeapon(0);
-                if (keys.digit2Key.wasPressedThisFrame) SetWeapon(1);
+                // Slot 2 is retired; firearm keys retain their established bindings.
                 if (keys.digit3Key.wasPressedThisFrame) SetWeapon(2);
                 if (keys.digit4Key.wasPressedThisFrame) SetWeapon(3);
                 if (keys.digit5Key.wasPressedThisFrame) SetWeapon(4);

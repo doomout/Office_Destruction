@@ -13,7 +13,7 @@ namespace Office_Destruction
         {
             if(endlessWeaponBag.Count==0)
             {
-                for(int id=0;id<EndlessWeapons.Length;id++)if(id!=4&&id!=EarthquakeWeaponId&&id!=MeteorWeaponId)endlessWeaponBag.Add(id);
+                for(int id=0;id<EndlessWeapons.Length;id++)if(id>1&&id!=4&&id!=EarthquakeWeaponId&&id!=MeteorWeaponId)endlessWeaponBag.Add(id);
                 for(int i=endlessWeaponBag.Count-1;i>0;i--){int j=Random.Range(0,i+1);int temp=endlessWeaponBag[i];endlessWeaponBag[i]=endlessWeaponBag[j];endlessWeaponBag[j]=temp;}
             }
             // Keep late-game blasts out of the opening 30 seconds without consuming their bag entries.

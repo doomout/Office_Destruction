@@ -6,10 +6,10 @@ namespace Office_Destruction
         private bool guideEndless;
         private int guidePage,guideSelection;
         private GUIStyle guideLabel,guideBody;
-        private static readonly int[] StoryGuideIds={0,1,2,3,4,5,6,7,13};
-        private static readonly int[] EndlessGuideIds={22,0,1,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21};
+        private static readonly int[] StoryGuideIds={0,2,3,4,5,6,7,13};
+        private static readonly int[] EndlessGuideIds={22,2,3,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21};
         private static readonly string[] GuideAttacks={
-            "가까운 적과 가구를 가로로 휘두르며 공격합니다. 탄약 제한이 없습니다.",
+            "광선검을 가로로 휘둘러 가까운 적과 가구에 피해 40을 줍니다. 탄약 제한이 없습니다.",
             "느리지만 강력한 근접 타격입니다. 탄약 제한이 없습니다.",
             "조준한 방향으로 단발 사격합니다. 기본 탄약은 200발입니다.",
             "빠르게 연속 사격합니다. 별도의 콤보 스킬이나 탄약 제한은 없습니다.",
@@ -31,7 +31,7 @@ namespace Office_Destruction
             "블랙홀로 적과 가구를 끌어들여 전장을 정리하고 배경을 바꿉니다.",
             "강한 지진과 지면 균열, 화산 폭발로 전장을 정리하고 배경을 바꿉니다.",
             "우주에서 지구를 보여 준 뒤 여러 운석이 떨어집니다. 전장을 정리하고 배경을 바꿉니다.",
-            "무한 모드의 기본 근접 무기입니다. 야구빠따와 같은 피해를 주며 탄약이 필요 없습니다."
+            "무한 모드의 기본 광선검입니다. 피해 40이며 탄약이 필요 없습니다."
         };
         private string GuideName(int id)=>id==22?"광선검":id==13&&!guideEndless?"??? · 위성 버튼":EndlessWeapons[id];
         private string GuideSkill(int id)
@@ -60,7 +60,7 @@ namespace Office_Destruction
         {
             // BFG's catalogue icon must not depend on a previous run's orbital unlock flag.
             if(id==7){if(weaponIcons[7]==null)weaponIcons[7]=Resources.Load<Texture2D>("OfficeIcons/bfg");if(weaponIcons[7]!=null)GUI.DrawTexture(area,weaponIcons[7],ScaleMode.ScaleToFit,true);return;}
-            DrawEquippedWeaponIcon(area,id,id==22,Color.white);
+            DrawEquippedWeaponIcon(area,id,id==0||id==22,Color.white);
         }
         private void DrawWeaponGuide()
         {

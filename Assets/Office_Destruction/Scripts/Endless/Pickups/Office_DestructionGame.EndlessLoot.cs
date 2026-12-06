@@ -5,7 +5,7 @@ namespace Office_Destruction
     {
         private void SpawnEndlessPickup(int kind,int id,Vector3 at)
         {
-            if(kind==0&&id==4)return; // Preserve story IDs, exclude the decoy from all endless drops.
+            if(kind==0&&(id==0||id==1||id==4))return; // Preserve story IDs, exclude the decoy from all endless drops.
             endlessPickups.RemoveAll(p=>p==null);
             if(!MakeEndlessPickupSpace(kind))return;
             var pickup=new GameObject("Ground equipment").AddComponent<OfficeEndlessPickup>();pickup.transform.SetParent(endlessRoot,false);pickup.transform.position=at;
@@ -28,7 +28,7 @@ namespace Office_Destruction
         private void CollectEndless(OfficeEndlessPickup pickup)
         {
             if(!endlessMode||!RunActive||CombatLocked||pickup==null||!endlessPickups.Contains(pickup)||Vector3.Distance(player.position,pickup.transform.position)>2.5f)return;
-            if(pickup.kind==0&&pickup.weaponId==4){endlessPickups.Remove(pickup);pickup.gameObject.SetActive(false);Destroy(pickup.gameObject);return;}
+            if(pickup.kind==0&&(pickup.weaponId==0||pickup.weaponId==1||pickup.weaponId==4)){endlessPickups.Remove(pickup);pickup.gameObject.SetActive(false);Destroy(pickup.gameObject);return;}
             if(EndlessMechActive&&pickup.kind==0){Notify("탑승 종료 후 새 무기를 주울 수 있습니다",2);return;}
             if(pickup.kind==3){endlessDoubleDamageLeft=20;ShowDoubleDamagePickup();}
             else if(pickup.kind==1){if(endlessArmor>=100)return;endlessArmor=Mathf.Min(100,endlessArmor+60);}

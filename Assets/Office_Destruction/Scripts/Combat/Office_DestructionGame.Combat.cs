@@ -28,7 +28,7 @@ namespace Office_Destruction
         }
         private void BuildExpandedWeapon()
         {
-            if(endlessMode&&endlessSaber){BuildEndlessSaber();return;}
+            if((!endlessMode&&weaponIndex==0)||(endlessMode&&endlessSaber)){BuildEndlessSaber();return;}
             if(BuildEndlessSpecialModel())return;
             if(weaponIndex==7 && orbitalReady) { BuildRedButton(weapon); return; }
             if(TryBuildWeaponModel())return;

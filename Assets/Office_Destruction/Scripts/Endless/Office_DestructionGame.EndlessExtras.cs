@@ -19,7 +19,7 @@ namespace Office_Destruction
         }
         private void SeedEndlessEquipment()
         {
-            for(int i=0;i<8;i++)SpawnEndlessPickup(0,new[]{2,1,3,5,6,8,9,10}[i],new Vector3((i%4-1.5f)*4,.08f,37+(i/4)*5));
+            for(int i=0;i<8;i++)SpawnEndlessPickup(0,new[]{2,12,3,5,6,8,9,10}[i],new Vector3((i%4-1.5f)*4,.08f,37+(i/4)*5));
             SpawnEndlessPickup(0,14,new Vector3(-6,.08f,33));SpawnEndlessPickup(0,15,new Vector3(6,.08f,33));
             SpawnEndlessPickup(0,16,new Vector3(0,.08f,25));
             SpawnEndlessPickup(0,11,new Vector3(-8,.08f,25));
@@ -35,7 +35,7 @@ namespace Office_Destruction
         private void EnsureEndlessSaber()
         {
             if(!endlessMode||endlessSaber||EndlessMechActive||CombatLocked||whirlwindLeft>0||thunderLeft>0)return;
-            if(endlessWeapon==4){ClearDecoy();EquipEndlessSaber();return;}
+            if(endlessWeapon==0||endlessWeapon==1||endlessWeapon==4){ClearDecoy();EquipEndlessSaber();return;}
             bool empty=endlessWeapon>=7?endlessSpecialAmmo<=0:endlessWeapon==4?decoysUsed[1]>=3:ammunition[weaponIndex]==0;
             if(!empty)return;
             EquipEndlessSaber();
