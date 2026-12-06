@@ -28,10 +28,10 @@ for(int j=0;j<i;j++) Check(Math.Pow(p.x-points[j].x,2)+Math.Pow(p.z-points[j].z,
 } layouts++;spawns+=points.Count;
 }
 Check(!OfficeCombatRules.Rage(251,500)&&OfficeCombatRules.Rage(250,500),"Rage threshold");
-Check(!OfficeCombatRules.Gift(101,500)&&OfficeCombatRules.Gift(100,500),"Gift threshold");
-Check(OfficeCombatRules.DamageResult(500,9999,500,false)==100,"Phase one can be skipped");
+Check(!OfficeCombatRules.Gift(11,1000)&&OfficeCombatRules.Gift(10,1000),"Gift threshold");
+Check(OfficeCombatRules.DamageResult(1000,9999,1000,false)==10,"Phase one can be skipped");
 Check(OfficeCombatRules.DamageResult(100,9999,500,true)==0,"Phase two cannot die");
-Check(OfficeCombatRules.PhaseTwoHealth(100,500)==700,"Wrong recovery");
+Check(OfficeDefenseRules.BossHealth==1000 && OfficeCombatRules.PhaseTwoHealth(10,1000)==3000 && OfficeCombatRules.PhaseTwoHealth(1,1000)==3000,"Wrong robot health");
 Check(OfficeCombatRules.Weapons.Length==8,"Weapon slots");
 Check(OfficeCombatRules.Cooldowns[3]<OfficeCombatRules.Cooldowns[2],"Machinegun speed");
 Check(OfficeCombatRules.Ranges[6]>OfficeCombatRules.Ranges[5],"Rocket range");

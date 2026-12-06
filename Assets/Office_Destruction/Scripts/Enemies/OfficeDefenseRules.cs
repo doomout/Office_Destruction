@@ -3,7 +3,9 @@ namespace Office_Destruction
 {
     public static class OfficeDefenseRules
     {
-        public const int BossHealth = 500;
+        public const int StoryStaffHealth = 100;
+        public const int BossHealth = StoryStaffHealth * 10;
+        public const int BossRobotHealth = StoryStaffHealth * 30;
         public static int Count(int room) { return room == 1 ? 10 : room == 2 ? 22 : room == 3 ? 5 : room == 4 ? 3 : 5; }
         public static string Name(int room, int index)
         {

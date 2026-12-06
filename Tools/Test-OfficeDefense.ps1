@@ -23,7 +23,7 @@ namespace Office_Destruction
             var rng = new Random(42);
             Require(OfficeDefenseRules.Count(1) == 10 && OfficeDefenseRules.Count(2) == 22 &&
                 OfficeDefenseRules.Count(3) == 5 && OfficeDefenseRules.Count(4) == 3 && OfficeDefenseRules.Count(5) == 5, "Wrong roster sizes");
-            Require(OfficeDefenseRules.Health(1, 0, rng) == 60 && OfficeDefenseRules.BossHealth == 500, "Guard/CEO health");
+            Require(OfficeDefenseRules.Health(1, 0, rng) == 60 && OfficeDefenseRules.BossHealth == 1000, "Guard/CEO health");
             for (int i = 0; i < 22; i++) Require(OfficeDefenseRules.Health(2, i, rng) == (i < 10 ? 20 : i < 17 ? 40 : 60), "Junior rank health");
             for (int i = 0; i < 5; i++) Require(OfficeDefenseRules.Health(3, i, rng) == (i < 3 ? 100 : 120), "Manager health");
             for (int i = 0; i < 3; i++) Require(OfficeDefenseRules.Health(4, i, rng) == 140 + i * 20, "Executive health");
