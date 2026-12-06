@@ -42,7 +42,7 @@ namespace Office_Destruction
                 Vector3 segment=hookPosition-previous;
                 float t=segment.sqrMagnitude>.0001f?Mathf.Clamp01(Vector3.Dot(target-previous,segment)/segment.sqrMagnitude):0;
                 if(Vector3.Distance(previous+segment*t,target)<.85f)
-                {hookState=3;hookTime=1.3f;game.DefenderContact(8);}
+                {if(game.DefenderContact(8)){CancelBossHook();return true;}hookState=3;hookTime=1.3f;}
                 else if(hookTravel>=45||hookTime<=0){CancelBossHook();return true;}
             }
             if(hookState==3)

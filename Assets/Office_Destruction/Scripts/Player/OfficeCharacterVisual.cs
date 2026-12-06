@@ -37,6 +37,11 @@ namespace Office_Destruction
                 var renderer=child.GetComponent<Renderer>(); if(renderer!=null) renderer.enabled=false;
             }
         }
+        public void PlaySaberSlash()
+        {
+            actionLeft=.25f;cinematicAction=false;playing=null;Play("attack-melee-right",true);
+            if(animationPlayer!=null&&animationPlayer["attack-melee-right"]!=null)animationPlayer["attack-melee-right"].time=0;
+        }
         public void PlayAction(string clip,bool duringCinematic=false)
         {
             if(actionLeft>.15f || animationPlayer==null || animationPlayer[clip]==null) return;
@@ -63,7 +68,7 @@ namespace Office_Destruction
             foreach(AnimationState state in animationPlayer) state.speed=stopped?0:1;
             Vector3 delta=transform.position-previous; delta.y=0; previous=transform.position;
             if(stopped) return;
-            if(game.IsRaisingHammer(transform))
+            if(game.IsGuardingSaber(transform)||game.IsRaisingHammer(transform))
             {
                 Play("attack-melee-right",true);
                 var pose=animationPlayer["attack-melee-right"];

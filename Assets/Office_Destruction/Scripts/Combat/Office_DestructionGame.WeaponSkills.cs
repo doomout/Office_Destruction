@@ -18,7 +18,7 @@ namespace Office_Destruction
 
         private void StartWhirlwind()
         {
-            if (!RunActive || CombatLocked || weaponIndex != 0 || whirlwindReady <= 0 || whirlwindLeft > 0) return;
+            if (!RunActive || CombatLocked || weaponIndex != 0 || SaberGuardHeld || whirlwindReady <= 0 || whirlwindLeft > 0) return;
             combo=0; comboLeft=0; whirlwindReady = 0; whirlwindLeft = 10; whirlwindTick = .25f; whirlwindAngle = 0;
             audioBus.Play("combo", .6f);
         }

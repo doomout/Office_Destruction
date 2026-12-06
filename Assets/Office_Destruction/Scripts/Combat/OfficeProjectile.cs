@@ -10,6 +10,7 @@ namespace Office_Destruction
         public float speed, range, damage, radius = .12f;
         public bool friendly, explosive;
         private float distance;
+        private bool deflected;
         private void Update()
         {
             if (game == null) { Destroy(gameObject); return; }
@@ -24,6 +25,12 @@ namespace Office_Destruction
             }
             if (found)
             {
+                if(deflected){Destroy(gameObject);return;}
+                if(!friendly && game.IsPlayerCollider(closest.collider) && game.TryBlockSaber(transform.position))
+                {
+                    direction=-direction;owner=closest.collider.transform;distance=0;range=8;damage=0;explosive=false;deflected=true;
+                    transform.position+=direction*.35f;transform.rotation=Quaternion.LookRotation(direction);return;
+                }
                 if (explosive) game.ResolvePlayerBlast(closest.point - direction * .2f, 4.5f, damage);
                 else if (friendly)
                 {

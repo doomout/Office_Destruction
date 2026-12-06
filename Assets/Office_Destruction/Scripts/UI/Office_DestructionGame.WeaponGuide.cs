@@ -37,7 +37,7 @@ namespace Office_Destruction
         private string GuideSkill(int id)
         {
             const string ready="일반 공격으로 3콤보 단위 달성 → 10초 안에 F\n";
-            if(id==0||id==22)return ready+"휠윈드: 10초 동안 회전하며 주변을 공격합니다.";
+            if(id==0||id==22)return ready+"휠윈드: 10초 동안 회전하며 주변을 공격합니다.\nShift 유지: 방어 / 투사체 튕기기 (방어 중 공격·달리기 불가)";
             if(id==1)return ready+"토르의 망치: 3초 동안 낙뢰를 소환합니다. 맞은 사람은 3초 동안 기절합니다.";
             if(id==2)return ready+"얼음 총알: 10초 동안 명중한 적을 3초간 얼립니다.";
             if(id==4)return "오른쪽 버튼으로 투척 위치 확인 → 왼쪽 클릭으로 투척\n사무실당 3개. 무한 모드에는 등장하지 않습니다.";

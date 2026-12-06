@@ -17,6 +17,10 @@ namespace Office_Destruction
             Shape(weapon,"Saber grip",new Vector3(0,0,.2f),new Vector3(.15f,.15f,.5f),Navy,false);
             Shape(weapon,"Saber emitter",new Vector3(0,0,.5f),new Vector3(.23f,.23f,.14f),Color.gray,false);
             EnergyBlade(weapon,new Vector3(0,0,1.4f),new Vector3(.17f,.17f,1.7f));
+            var tip=new GameObject("Saber trail").transform;tip.SetParent(weapon,false);tip.localPosition=new Vector3(0,0,2.2f);
+            var trail=tip.gameObject.AddComponent<TrailRenderer>();trail.sharedMaterial=endlessEnergyMaterial;
+            trail.time=.13f;trail.startWidth=.12f;trail.endWidth=0;trail.minVertexDistance=.04f;trail.emitting=false;
+            trail.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;trail.receiveShadows=false;
         }
         private void BuildEndlessMechRemote()
         {

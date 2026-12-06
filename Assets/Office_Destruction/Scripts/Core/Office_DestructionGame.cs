@@ -70,7 +70,7 @@ namespace Office_Destruction
             world.SetParent(transform);
             hp = 100; yaw = 0; pitch = 13; vertical = 0;
             score = combo = weaponIndex = 0;
-            cooldown = comboLeft = invulnerability = swing = shake = 0;
+            cooldown = comboLeft = invulnerability = swing = shake = 0; ResetSaberState();
             ended = won = paused = bossFight = false;
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
             RenderSettings.ambientLight = new Color(.55f, .62f, .72f);
@@ -411,7 +411,7 @@ namespace Office_Destruction
             if (controller.isGrounded && vertical < 0) vertical = -2;
             if (keys != null && keys.spaceKey.wasPressedThisFrame && controller.isGrounded) vertical = 7;
             vertical -= 21 * dt;
-            float speed = SprintSpeed(keys != null && keys.leftShiftKey.isPressed, input.sqrMagnitude > .01f, dt);
+            float speed = SprintSpeed(keys != null && keys.leftShiftKey.isPressed && !SaberGuardHeld, input.sqrMagnitude > .01f, dt);
             slowedByOil = IsStandingOnOil();
             speed = OfficeRules.MovementSpeed(speed, slowedByOil);
             Vector3 move = Quaternion.Euler(0, yaw, 0) * new Vector3(input.x, 0, input.y) * speed;

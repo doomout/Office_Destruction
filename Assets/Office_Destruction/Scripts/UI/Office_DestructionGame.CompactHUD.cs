@@ -76,6 +76,7 @@ namespace Office_Destruction
                 float time=running?active:ready;
                 HudTile(x,y,icon,time.ToString("0.0"),time/(running?max:10),running?Orange:selected?Cyan:Color.gray,running?"":selected?"F":endlessMode?"":(weaponId+1).ToString());x+=64;
             }
+            if(SaberGuarding){HudTile(x,y,HudSymbol.Shield,saberBlocks.ToString(),1,Cyan);x+=64;}
             Skill(HudSymbol.Whirlwind,whirlwindReady,whirlwindLeft,10,0);
             Skill(HudSymbol.Thunder,thunderReady,thunderLeft,3,1);
             Skill(HudSymbol.Ice,iceReady,iceLeft,10,2);

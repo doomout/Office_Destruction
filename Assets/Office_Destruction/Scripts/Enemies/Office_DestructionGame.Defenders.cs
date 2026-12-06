@@ -167,7 +167,7 @@ namespace Office_Destruction
             return true;
         }
 
-        public void DefenderContact(float damage) { if (RunActive) Hurt(damage); }
+        public bool DefenderContact(float damage) { if (!RunActive || CombatLocked) return false; if(TryBlockSaber(player.position+avatar.forward*2+Vector3.up))return true; Hurt(damage);return false; }
         public void DefenderImpact(OfficeDefender unit)
         {
             if(unit.room==1&&!endlessMode)RequestLobbyLeave();

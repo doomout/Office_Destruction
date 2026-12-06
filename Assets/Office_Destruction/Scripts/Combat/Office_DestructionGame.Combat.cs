@@ -62,7 +62,7 @@ namespace Office_Destruction
         private void AttackExpanded()
         {
             if(endlessMode&&!endlessAttackDelegate){AttackEndless();return;}
-            if (!RunActive || combatLocked || whirlwindLeft > 0 || thunderLeft>0) return;
+            if (!RunActive || combatLocked || whirlwindLeft > 0 || thunderLeft>0 || SaberGuardHeld) return;
             if (weaponIndex == 4) { ThrowDecoy(); return; }
             if (weaponIndex == 7)
             {
@@ -71,7 +71,8 @@ namespace Office_Destruction
                 bfgUsed = true; bfgReady = false; StartCoroutine(NuclearTransition()); return;
             }
             if(!SpendAmmo(weaponIndex)) return;
-            avatar.GetComponent<OfficeCharacterVisual>()?.PlayAction(weaponIndex<=1?"attack-melee-right":"holding-right-shoot");
+            if(SaberEquipped){saberSlashIndex=(saberSlashIndex+1)%4;avatar.GetComponent<OfficeCharacterVisual>()?.PlaySaberSlash();}
+            else avatar.GetComponent<OfficeCharacterVisual>()?.PlayAction(weaponIndex<=1?"attack-melee-right":"holding-right-shoot");
             cooldown = cooldowns[weaponIndex]; swing = 1; shake = weaponIndex == 3 ? .25f : .8f;
             audioBus.Weapon(weaponIndex);
             float range = OfficeCombatRules.Ranges[weaponIndex];
@@ -207,8 +208,8 @@ namespace Office_Destruction
             if (delta.magnitude <= range && height < 1.5f * unit.RangeScale && Vector3.Dot(direction, delta.normalized) >= Mathf.Cos((unit.AssistantShout?45:35) * Mathf.Deg2Rad) && ClearDefenseSight(unit.AimPoint, player.position + Vector3.up, unit.transform, null))
             {
                 bool canPush=invulnerability<=0;
-                DefenderContact(unit.boss ? 20 : unit.dog ? 12 : 10);
-                if(unit.storyRole==4&&canPush&&!ended&&controller.enabled)controller.Move(direction*1.4f);
+                bool blocked=DefenderContact(unit.boss ? 20 : unit.dog ? 12 : 10);
+                if(unit.storyRole==4&&!blocked&&canPush&&!ended&&controller.enabled)controller.Move(direction*1.4f);
             }
             audioBus.EnemyAttack(kind == 0 ? "swing" : "sonic", unit.AimPoint);
             for (int i = 0; i <= 12; i++)
