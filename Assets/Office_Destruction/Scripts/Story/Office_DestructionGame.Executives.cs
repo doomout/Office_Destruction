@@ -27,7 +27,7 @@ namespace Office_Destruction
             {
                 for(int i=0;i<2;i++)
                 {
-                    var unit=requiredStoryEnemies[i];unit.ConfigureExecutive(wave+1,wave,180+wave*40);
+                    var unit=requiredStoryEnemies[i];unit.ConfigureExecutive(wave+1,wave,100 * 3 /* Story lobby staff HP 100, executives x3 */);
                     executiveActors.Add(unit);
                     var shield=new GameObject("Approval shield").transform;shield.SetParent(unit.transform,false);shield.localPosition=Vector3.up*.8f;
                     DrawExecutiveRing(shield,1.05f,Cyan);executiveShields.Add(unit,shield);
