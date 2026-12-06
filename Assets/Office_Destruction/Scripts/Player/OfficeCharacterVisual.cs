@@ -10,7 +10,33 @@ namespace Office_Destruction
         private Vector3 previous;
         private float actionLeft;
         private bool cinematicAction;
-        private string playing;
+        private string playing,upperAction;
+        private bool playerLayers,upperGuard;
+        private void ConfigurePlayerLayers()
+        {
+            playerLayers=false;upperAction=null;upperGuard=false;
+            if(!game.IsPlayerVisual(transform)||animationPlayer==null)return;
+            Transform abdomen=null;
+            foreach(var bone in model.GetComponentsInChildren<Transform>())if(bone.name=="Abdomen"){abdomen=bone;break;}
+            if(abdomen==null)return;
+            foreach(string clip in new[]{"attack-melee-right","holding-right-shoot"})
+            {
+                var state=animationPlayer[clip];if(state==null)continue;
+                state.layer=1;state.AddMixingTransform(abdomen,true);
+            }
+            playerLayers=true;
+        }
+        private void UpperAction(string clip,float duration)
+        {
+            var state=animationPlayer[clip];if(state==null)return;
+            upperGuard=false;upperAction=clip;actionLeft=duration;state.wrapMode=WrapMode.Once;state.time=0;state.speed=1;
+            animationPlayer.CrossFade(clip,.08f,PlayMode.StopSameLayer);
+        }
+        private void StopUpperAction()
+        {
+            if(upperAction!=null)animationPlayer.Blend(upperAction,0,.1f);
+            upperAction=null;upperGuard=false;actionLeft=0;
+        }
         private static OfficeCharacterCatalog catalog;
         public static void Attach(Transform root,Office_DestructionGame owner,bool boss)
         {
@@ -26,7 +52,7 @@ namespace Office_Destruction
             if(model!=null) { model.SetActive(false); Destroy(model); }
             model=Instantiate(choices[(index+rank)%choices.Length],transform,false); model.name="Character model";
             animationPlayer=model.GetComponentInChildren<Animation>(); playing=null; actionLeft=0;
-            CacheHandBones(); Play("idle"); HidePrimitives();
+            CacheHandBones(); ConfigurePlayerLayers(); previous=transform.position; Play("idle"); HidePrimitives();
         }
         public void RefreshLegacy() { HidePrimitives(); }
         private void HidePrimitives()
@@ -39,12 +65,14 @@ namespace Office_Destruction
         }
         public void PlaySaberSlash()
         {
+            if(playerLayers){UpperAction("attack-melee-right",.25f);return;}
             actionLeft=.25f;cinematicAction=false;playing=null;Play("attack-melee-right",true);
             if(animationPlayer!=null&&animationPlayer["attack-melee-right"]!=null)animationPlayer["attack-melee-right"].time=0;
         }
         public void PlayAction(string clip,bool duringCinematic=false)
         {
             if(actionLeft>.15f || animationPlayer==null || animationPlayer[clip]==null) return;
+            if(playerLayers){cinematicAction=duringCinematic;UpperAction(clip,.55f);return;}
             actionLeft=.55f; cinematicAction=duringCinematic; Play(clip,true);
         }
         private void Play(string clip,bool once=false)
@@ -64,10 +92,29 @@ namespace Office_Destruction
             if(game==null || animationPlayer==null) return;
             var unit=GetComponentInParent<OfficeDefender>();
             bool frozen=unit!=null && (unit.FrozenLeft>0 || unit.StunLeft>0);
-            bool stopped=!game.RunActive || frozen || (game.CombatLocked && !cinematicAction);
+            bool clockOut=game.IsClockOutWalker(transform);
+            bool stopped=!game.RunActive || frozen || (game.CombatLocked && !cinematicAction && !clockOut);
             foreach(AnimationState state in animationPlayer) state.speed=stopped?0:1;
             Vector3 delta=transform.position-previous; delta.y=0; previous=transform.position;
             if(stopped) return;
+            float speed=delta.magnitude/Mathf.Max(.001f,Time.deltaTime);
+            if(playerLayers)
+            {
+                // Locomotion keeps its own layer, even while strafing and firing or guarding.
+                Play(speed>6?"sprint":speed>.15f?"walk":"idle");
+                if(clockOut){StopUpperAction();return;}
+                if(game.IsGuardingSaber(transform)||game.IsRaisingHammer(transform))
+                {
+                    if(!upperGuard){UpperAction("attack-melee-right",0);upperGuard=true;}
+                    var upper=animationPlayer["attack-melee-right"];
+                    if(upper!=null){upper.enabled=true;upper.weight=1;upper.normalizedTime=.35f;upper.speed=0;animationPlayer.Sample();}
+                    return;
+                }
+                if(upperGuard)StopUpperAction();
+                if(actionLeft>0){actionLeft=Mathf.Max(0,actionLeft-Time.deltaTime);if(actionLeft<=0){StopUpperAction();cinematicAction=false;}}
+                return;
+            }
+            if(clockOut){actionLeft=0;cinematicAction=false;Play(speed>.15f?"walk":"idle");return;}
             if(game.IsGuardingSaber(transform)||game.IsRaisingHammer(transform))
             {
                 Play("attack-melee-right",true);
@@ -76,7 +123,6 @@ namespace Office_Destruction
                 return;
             }
             if(actionLeft>0) { actionLeft=Mathf.Max(0,actionLeft-Time.deltaTime); if(actionLeft>0) return; cinematicAction=false; }
-            float speed=delta.magnitude/Mathf.Max(.001f,Time.deltaTime);
             Play(speed>6?"sprint":speed>.15f?"walk":"idle");
         }
     }

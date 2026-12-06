@@ -3,6 +3,7 @@ namespace Office_Destruction
 {
     public sealed partial class Office_DestructionGame
     {
+        public bool IsPlayerVisual(Transform root)=>root==avatar;
         private float sprintEnergy=10,runCycle,windClock;
         private bool sprinting,sprintExhausted;
         private void ResetSprint() { sprintEnergy=10; runCycle=windClock=0; sprinting=sprintExhausted=false; }
